@@ -13,6 +13,9 @@ import type { LeadAdminStore } from './admin/store';
 import { createAdminBlogRouter, createPublicBlogRouter, type Rebuild } from './blog/routes';
 import type { BlogStore } from './blog/store';
 import { triggerSiteRebuild } from './blog/siteUpdate';
+import { createAdminCareersRouter, createPublicCareersRouter } from './careers/routes';
+import type { CareersStore } from './careers/store';
+import type { CareersMailer } from './careers/email';
 
 const allowedOrigins = ['https://tuneonus.com', 'https://www.tuneonus.com', 'http://localhost:3000'];
 
@@ -24,6 +27,8 @@ export function createApp(deps: {
   admin?: { users: AdminStore; leads: LeadAdminStore; loginLimitMax?: number };
   // Blog: public read routes, plus admin routes when `admin` is set.
   blog?: { store: BlogStore; rebuild?: Rebuild };
+  // Careers: open roles and applications (public), role and application management (admin).
+  careers?: { store: CareersStore; mailer: CareersMailer; rebuild?: Rebuild; applyLimitMax?: number };
 }) {
   const app = express();
   if (config.trustProxy) app.set('trust proxy', config.trustProxy);
@@ -45,6 +50,7 @@ export function createApp(deps: {
   }));
   // Blog posts can be long, so the admin blog routes take bigger bodies than the rest of the API.
   app.use('/api/admin/blog', express.json({ limit: '1mb' }));
+  app.use('/api/admin/careers', express.json({ limit: '200kb' }));
   app.use(express.json({ limit: '20kb' }));
 
   app.get('/health', (_req, res) => { res.status(200).json({ status: 'ok' }); });
@@ -66,9 +72,15 @@ export function createApp(deps: {
   if (deps.admin) {
     app.use('/api/auth', createAuthRouter(deps.admin.users, deps.admin.loginLimitMax));
     if (deps.blog) app.use('/api/admin/blog', createAdminBlogRouter(deps.blog.store, deps.blog.rebuild ?? triggerSiteRebuild));
+    if (deps.careers) {
+      app.use('/api/admin/careers', createAdminCareersRouter(deps.careers.store, deps.careers.rebuild ?? triggerSiteRebuild));
+    }
     app.use('/api/admin', createAdminRouter(deps.admin.leads));
   }
   if (deps.blog) app.use('/api/blog', createPublicBlogRouter(deps.blog.store));
+  if (deps.careers) {
+    app.use('/api/careers', createPublicCareersRouter(deps.careers.store, deps.careers.mailer, deps.careers.applyLimitMax));
+  }
 
   // Bad JSON and other errors: never leak internals.
   app.use((err: unknown, _req: express.Request, res: express.Response, _next: express.NextFunction) => {

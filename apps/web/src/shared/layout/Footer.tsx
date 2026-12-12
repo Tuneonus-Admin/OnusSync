@@ -47,11 +47,12 @@ export default function Footer() {
           <div className={styles.linksCol}>
             <h2 className={styles.columnTitle}>Company</h2>
             <ul className={styles.linkList}>
-              <li><Link href="/#about">About</Link></li>
+              <li><Link href="/about">About</Link></li>
               <li><Link href="/services">Services</Link></li>
               <li><Link href="/apps">Apps</Link></li>
               <li><Link href="/case-studies">Case Studies</Link></li>
               <li><Link href="/blog">Blog</Link></li>
+              <li><Link href="/careers">Careers</Link></li>
               <li><Link href="/#portfolio">Portfolio</Link></li>
               <li><Link href="/#faq">FAQ</Link></li>
               <li><Link href="/#contact-form">Contact</Link></li>

@@ -1,0 +1,184 @@
+/* Careers. Layout follows the reference careers pages (centered hero, role cards grouped by department,
+   role page with Overview / Application tabs and a details sidebar). Colors, spacing, radius, type and
+   motion all come from globals.css tokens. Buttons are solid, no gradients. */
+
+.page { padding-top: calc(var(--spacing-xl) - var(--spacing-sm)); }
+.muted { color: var(--text-muted); }
+
+/* Hero */
+.hero { display: flex; flex-direction: column; align-items: center; text-align: center; gap: var(--spacing-sm); margin-bottom: var(--spacing-lg); }
+.badge {
+  display: inline-flex; align-items: center; gap: var(--spacing-xs);
+  padding: calc(var(--spacing-xs) * 0.5) var(--spacing-sm); border: 1px solid var(--glass-border);
+  border-radius: var(--radius-full); background: var(--glass-bg);
+  color: var(--text-muted); font-size: var(--font-size-sm); font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase;
+}
+.dot { width: calc(var(--spacing-xs) * 0.75); height: calc(var(--spacing-xs) * 0.75); border-radius: var(--radius-full); background: var(--accent-color); }
+.heroTitle { display: flex; flex-direction: column; gap: var(--spacing-xs); margin: 0; max-width: 22ch; }
+.heroHighlight { color: var(--secondary-color); }
+.heroText { color: var(--text-muted); line-height: 1.8; max-width: 60ch; font-weight: 500; margin: 0; }
+.heroActions { display: flex; flex-wrap: wrap; justify-content: center; gap: var(--spacing-sm); margin-top: var(--spacing-xs); }
+
+/* Open positions */
+.sectionHead { margin-bottom: var(--spacing-md); }
+.sectionHead h2 { margin-bottom: var(--spacing-xs); }
+.sectionHead p { color: var(--text-muted); max-width: 60ch; margin: 0; }
+.groups { display: flex; flex-direction: column; gap: var(--spacing-md); }
+.groupTitle {
+  margin: 0 0 var(--spacing-sm); color: var(--secondary-color); font-size: var(--font-size-sm);
+  font-weight: 700; letter-spacing: 0.15em; text-transform: uppercase;
+}
+.roles { display: flex; flex-direction: column; gap: var(--spacing-sm); }
+
+.roleCard {
+  display: flex; flex-direction: column; gap: var(--spacing-sm); padding: var(--spacing-md);
+  border: 1px solid var(--border-color); border-radius: var(--radius-lg); background: var(--card-bg); color: inherit;
+  transition: border-color var(--transition-base), background-color var(--transition-base);
+}
+.roleCard:hover { color: inherit; border-color: color-mix(in srgb, var(--secondary-color) 60%, var(--border-color)); background: var(--hover-bg); }
+.roleCard:focus-visible { outline: 2px solid var(--accent-color); outline-offset: 4px; }
+@media (min-width: 768px) {
+  .roleCard { flex-direction: row; align-items: center; justify-content: space-between; }
+}
+.roleMain { display: flex; flex-direction: column; gap: var(--spacing-xs); min-width: 0; }
+.roleTitle { margin: 0; font-size: var(--font-size-lg); transition: color var(--transition-fast); }
+.roleCard:hover .roleTitle { color: var(--secondary-color); }
+.facts { display: flex; flex-wrap: wrap; gap: calc(var(--spacing-xs) * 0.5) var(--spacing-sm); color: var(--text-muted); font-size: var(--font-size-sm); }
+.facts li { display: inline-flex; align-items: center; gap: var(--spacing-xs); }
+.facts li + li::before { content: ''; width: calc(var(--spacing-xs) * 0.5); height: calc(var(--spacing-xs) * 0.5); border-radius: var(--radius-full); background: var(--border-color); }
+.roleSummary { color: var(--text-muted); font-size: var(--font-size-sm); line-height: 1.7; margin: 0; max-width: 70ch; }
+.roleAction { display: flex; align-items: center; gap: var(--spacing-sm); flex-shrink: 0; }
+.applyTag {
+  padding: calc(var(--spacing-xs) * 0.8) var(--spacing-sm); border: 1px solid var(--border-color); border-radius: var(--radius-sm);
+  color: var(--text-muted); font-size: var(--font-size-sm); font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase;
+  transition: color var(--transition-fast), border-color var(--transition-fast);
+}
+.arrow {
+  display: grid; place-items: center; width: calc(var(--spacing-md) * 1.25); height: calc(var(--spacing-md) * 1.25);
+  border: 1px solid var(--border-color); border-radius: var(--radius-full); color: var(--text-muted);
+  transform: rotate(-45deg); transition: transform var(--transition-slow), color var(--transition-fast), border-color var(--transition-fast);
+}
+.roleCard:hover .applyTag { color: var(--text-color); border-color: var(--secondary-color); }
+.roleCard:hover .arrow { transform: rotate(0deg); color: var(--secondary-color); border-color: var(--secondary-color); }
+
+/* Empty state and "no role fits" box */
+.empty, .openBox {
+  display: flex; flex-direction: column; align-items: center; gap: var(--spacing-sm); text-align: center;
+  padding: var(--spacing-lg) var(--spacing-md); border: 1px dashed var(--border-color); border-radius: var(--radius-lg); background: var(--card-bg);
+}
+.openBox { margin-top: var(--spacing-lg); padding: var(--spacing-md); }
+.empty h3, .openBox h3 { margin: 0; }
+.empty p, .openBox p { color: var(--text-muted); max-width: 55ch; margin: 0; }
+
+/* Buttons: solid colors, no gradients */
+.solidButton, .ghostButton {
+  display: inline-flex; align-items: center; justify-content: center; gap: var(--spacing-xs);
+  min-height: calc(var(--spacing-md) * 1.4); padding: 0 var(--spacing-md); cursor: pointer;
+  border-radius: var(--radius-full); font-weight: 600; font-size: var(--font-size-sm); font-family: inherit;
+  transition: background-color var(--transition-fast), border-color var(--transition-fast), color var(--transition-fast);
+}
+.solidButton { background: var(--secondary-color); color: var(--text-color); border: 1px solid var(--secondary-color); }
+:root[data-theme='light'] .solidButton { color: var(--background-color); }
+.solidButton:hover { background: color-mix(in srgb, var(--secondary-color) 85%, var(--primary-color)); color: var(--text-color); }
+:root[data-theme='light'] .solidButton:hover { color: var(--background-color); }
+.solidButton:disabled { opacity: 0.6; cursor: progress; }
+.ghostButton { border: 1px solid var(--border-color); color: var(--text-color); background: transparent; }
+.ghostButton:hover { border-color: var(--secondary-color); color: var(--text-color); background: var(--hover-bg); }
+.solidButton:focus-visible, .ghostButton:focus-visible { outline: 2px solid var(--accent-color); outline-offset: 3px; }
+
+/* Role page */
+.roleHero { display: flex; flex-direction: column; gap: var(--spacing-sm); max-width: 50rem; margin-bottom: var(--spacing-md); }
+.crumbs { display: flex; flex-wrap: wrap; gap: var(--spacing-xs); color: var(--text-muted); font-size: var(--font-size-sm); font-weight: 600; }
+.crumbs a { color: var(--secondary-color); }
+.roleHeading { margin: 0; }
+
+.tabs {
+  position: sticky; top: calc(var(--spacing-lg) + var(--spacing-xs)); z-index: 5;
+  display: flex; gap: var(--spacing-md); margin-bottom: var(--spacing-md);
+  border-bottom: 1px solid var(--border-color); background: var(--background-color);
+  scroll-margin-top: calc(var(--spacing-xl) - var(--spacing-sm));
+}
+.tab, .tabOn {
+  position: relative; padding: var(--spacing-sm) 0; background: none; border: 0; cursor: pointer; font-family: inherit;
+  font-size: var(--font-size-sm); font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--text-muted);
+  transition: color var(--transition-fast);
+}
+.tab:hover { color: var(--text-color); }
+.tabOn { color: var(--text-color); }
+.tabOn::after { content: ''; position: absolute; left: 0; right: 0; bottom: -1px; height: 2px; background: var(--secondary-color); }
+.tab:focus-visible, .tabOn:focus-visible { outline: 2px solid var(--accent-color); outline-offset: 2px; }
+
+.detailGrid { display: grid; gap: var(--spacing-md); grid-template-columns: minmax(0, 1fr); align-items: start; }
+.detailSide {
+  order: 2; display: flex; flex-direction: column; gap: var(--spacing-md); padding: var(--spacing-md);
+  border: 1px solid var(--border-color); border-radius: var(--radius-lg); background: var(--card-bg);
+}
+.detailMain { order: 1; min-width: 0; }
+@media (min-width: 1000px) {
+  .detailGrid { grid-template-columns: minmax(0, 1fr) minmax(0, 2.5fr); gap: var(--spacing-lg); }
+  .detailSide { order: 1; position: sticky; top: calc(var(--spacing-xl) + var(--spacing-md)); }
+  .detailMain { order: 2; }
+}
+.detailList { display: flex; flex-direction: column; gap: var(--spacing-sm); margin: 0; }
+.detailList div { display: flex; flex-direction: column; gap: calc(var(--spacing-xs) * 0.5); padding-bottom: var(--spacing-sm); border-bottom: 1px solid var(--border-color); }
+.detailList dt { color: var(--text-muted); font-size: var(--font-size-sm); font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; }
+.detailList dd { margin: 0; font-weight: 500; }
+.applyBottom { margin-top: var(--spacing-md); }
+
+.prose { font-size: var(--font-size-base); line-height: 1.8; overflow-wrap: anywhere; max-width: 72ch; }
+.prose > * + * { margin-top: var(--spacing-sm); }
+.prose h2 { font-size: var(--font-size-lg); margin-top: var(--spacing-md); }
+.prose h3, .prose h4 { font-size: var(--font-size-base); margin-top: var(--spacing-md); }
+.prose p, .prose li { color: color-mix(in srgb, var(--text-color) 85%, var(--text-muted)); }
+.prose ul, .prose ol { padding-left: var(--spacing-md); }
+.prose ul { list-style: disc; }
+.prose ol { list-style: decimal; }
+.prose li + li { margin-top: calc(var(--spacing-xs) * 0.5); }
+.prose a { color: var(--secondary-color); text-decoration: underline; }
+.prose blockquote { border-left: 3px solid var(--secondary-color); padding-left: var(--spacing-sm); color: var(--text-muted); }
+.prose code { padding: 0 calc(var(--spacing-xs) * 0.5); border-radius: var(--radius-sm); background: var(--hover-bg); }
+
+/* Application form */
+.form {
+  display: flex; flex-direction: column; gap: var(--spacing-md); padding: var(--spacing-md);
+  border: 1px solid var(--border-color); border-radius: var(--radius-lg); background: var(--card-bg);
+}
+.formTitle { margin: 0; font-size: var(--font-size-lg); }
+.formGrid { display: grid; gap: var(--spacing-sm) var(--spacing-sm); grid-template-columns: minmax(0, 1fr); }
+@media (min-width: 768px) {
+  .formGrid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .full { grid-column: 1 / -1; }
+}
+.field { display: flex; flex-direction: column; gap: calc(var(--spacing-xs) * 0.75); }
+.label { color: var(--text-muted); font-size: var(--font-size-sm); font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; }
+.req { color: var(--secondary-color); }
+.input {
+  width: 100%; padding: calc(var(--spacing-xs) * 1.5) var(--spacing-sm); font: inherit; color: var(--text-color);
+  background: var(--background-color); border: 1px solid var(--border-color); border-radius: var(--radius-md);
+  transition: border-color var(--transition-fast);
+}
+.input::placeholder { color: color-mix(in srgb, var(--text-muted) 70%, transparent); }
+.input:focus { outline: none; border-color: var(--secondary-color); }
+.input[aria-invalid='true'] { border-color: var(--danger); }
+textarea.input { resize: vertical; min-height: calc(var(--spacing-xl) * 0.9); }
+.hint { color: var(--text-muted); font-size: var(--font-size-sm); line-height: 1.6; margin: 0; }
+.hint a { color: var(--secondary-color); }
+.fieldError { color: var(--danger); font-size: var(--font-size-sm); }
+.formError {
+  margin: 0; padding: var(--spacing-xs) var(--spacing-sm); color: var(--danger);
+  border: 1px solid var(--danger-border); border-radius: var(--radius-md); background: var(--danger-bg);
+}
+.submit { width: 100%; }
+.honeypot { position: absolute; left: -10000px; width: 1px; height: 1px; opacity: 0; }
+
+.success {
+  display: flex; flex-direction: column; align-items: center; gap: var(--spacing-sm); text-align: center;
+  padding: var(--spacing-lg) var(--spacing-md); border: 1px solid var(--border-color); border-radius: var(--radius-lg); background: var(--card-bg);
+}
+.success h3 { margin: 0; }
+.success p { color: var(--text-muted); margin: 0; max-width: 45ch; }
+.successIcon {
+  display: grid; place-items: center; width: calc(var(--spacing-lg) * 1.1); height: calc(var(--spacing-lg) * 1.1);
+  border-radius: var(--radius-full); background: color-mix(in srgb, var(--secondary-color) 20%, transparent);
+  color: var(--secondary-color); font-size: var(--font-size-lg); font-weight: 700;
+}

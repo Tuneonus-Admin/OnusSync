@@ -4,13 +4,15 @@ import { servicePages } from '@/features/services/content/services';
 import { cityServicePairs } from '@/features/services/content/cities';
 import { caseStudies } from '@/features/case-studies/content/caseStudies';
 import { getPosts } from '@/features/blog/blogApi';
+import { getRoles } from '@/features/careers/careersApi';
 export const dynamic = 'force-static';
  
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const lastModified = new Date(siteConfig.lastUpdated);
-  const posts = await getPosts();
+  const [posts, roles] = await Promise.all([getPosts(), getRoles()]);
   const entries: MetadataRoute.Sitemap = [
     { url: absoluteUrl('/'), changeFrequency: 'monthly', priority: 1 },
+    { url: absoluteUrl('/about'), changeFrequency: 'monthly', priority: 0.7 },
     { url: absoluteUrl('/services'), changeFrequency: 'monthly', priority: 0.9 },
     ...servicePages.map(({ slug }) => ({
       url: absoluteUrl(`/services/${slug}`),
@@ -50,5 +52,14 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       lastModified: new Date(post.updatedAt),
     })),
   ];
-  return [...entries.map((entry) => ({ ...entry, lastModified })), ...blog];
+  const careers: MetadataRoute.Sitemap = [
+    { url: absoluteUrl('/careers'), changeFrequency: 'weekly', priority: 0.5, lastModified: roles.length ? new Date(Math.max(...roles.map((r) => Date.parse(r.updatedAt)))) : lastModified },
+    ...roles.map((role) => ({
+      url: absoluteUrl(`/careers/${role.slug}`),
+      changeFrequency: 'weekly' as const,
+      priority: 0.5,
+      lastModified: new Date(role.updatedAt),
+    })),
+  ];
+  return [...entries.map((entry) => ({ ...entry, lastModified })), ...blog, ...careers];
 }

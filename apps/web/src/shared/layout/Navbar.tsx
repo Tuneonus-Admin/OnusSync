@@ -47,7 +47,7 @@ export default function Navbar() {
   };
 
   const navLinks = [
-    { name: 'About', href: '/#about' },
+    { name: 'About', href: '/about' },
     { name: 'Services', href: '/services' },
     { name: 'Apps', href: '/apps' },
     { name: 'Portfolio', href: '/#portfolio' },

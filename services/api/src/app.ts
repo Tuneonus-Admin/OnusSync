@@ -1,0 +1,53 @@
+import express from 'express';
+import cors from 'cors';
+import { rateLimit } from 'express-rate-limit';
+import { config } from './config';
+import { getHome, submitContact } from './controllers/apiController';
+import { createLeadHandler } from './leads/controller';
+import type { LeadStore } from './leads/store';
+import type { Mailer } from './leads/email';
+
+const allowedOrigins = ['https://tuneonus.com', 'https://www.tuneonus.com', 'http://localhost:3000'];
+
+export function createApp(deps: { store: LeadStore; mailer: Mailer; rateLimitMax?: number }) {
+  const app = express();
+  if (config.trustProxy) app.set('trust proxy', config.trustProxy);
+
+  app.use(cors({
+    origin(origin, callback) {
+      // No origin = curl or server-to-server. Localhost and LAN are allowed for development.
+      if (!origin || origin.startsWith('http://localhost') || origin.startsWith('http://192.168.')
+        || origin.startsWith('http://127.0.0.1') || allowedOrigins.includes(origin)) {
+        callback(null, true);
+      } else {
+        console.warn(`Origin blocked by CORS: ${origin}`);
+        callback(new Error('Not allowed by CORS'));
+      }
+    },
+  }));
+  app.use(express.json({ limit: '20kb' }));
+
+  app.get('/health', (_req, res) => { res.status(200).json({ status: 'ok' }); });
+
+  const leadLimiter = rateLimit({
+    windowMs: config.rateLimit.windowMs,
+    limit: deps.rateLimitMax ?? config.rateLimit.max,
+    standardHeaders: true,
+    legacyHeaders: false,
+    handler: (_req, res) => {
+      res.status(429).json({ error: 'Too many messages from your network. Please try again in a few minutes.' });
+    },
+  });
+
+  app.get('/api/home', getHome);
+  app.post('/api/contact', submitContact);
+  app.post('/api/leads', leadLimiter, createLeadHandler(deps.store, deps.mailer));
+
+  // Bad JSON and other errors: never leak internals.
+  app.use((err: unknown, _req: express.Request, res: express.Response, _next: express.NextFunction) => {
+    const status = (err as { status?: number })?.status === 400 ? 400 : 500;
+    res.status(status).json({ error: status === 400 ? 'Invalid request body.' : 'Something went wrong.' });
+  });
+
+  return app;
+}

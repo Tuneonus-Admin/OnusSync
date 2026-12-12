@@ -5,6 +5,7 @@ import { ThemeProvider } from "@/shared/providers/ThemeProvider";
 import { ScrollProgress } from "@/shared/ui/ScrollProgress";
 import { WhatsAppWidget } from "@/shared/ui/WhatsAppWidget";
 import { Analytics } from "@vercel/analytics/react";
+import { ContactModalProvider } from "@/features/contact/ContactModal";
 import { siteConfig } from "@/shared/lib/site";
 
 // Business WhatsApp number with country code, digits only (set in Vercel env).
@@ -98,8 +99,10 @@ export default function RootLayout({
       </head>
       <body>
         <ThemeProvider>
-          <ScrollProgress />
-          {children}
+          <ContactModalProvider>
+            <ScrollProgress />
+            {children}
+          </ContactModalProvider>
           {whatsappNumber ? <WhatsAppWidget phoneNumber={whatsappNumber} /> : null}
           {process.env.VERCEL ? <Analytics /> : null}
         </ThemeProvider>

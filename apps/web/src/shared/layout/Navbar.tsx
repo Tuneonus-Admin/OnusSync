@@ -6,11 +6,13 @@ import Image from 'next/image';
 import styles from './Navbar.module.css';
 import { Button } from '@/shared/ui/Button';
 import { useTheme } from '@/shared/providers/ThemeProvider';
+import { useContactModal } from '@/features/contact/ContactModal';
 
 export default function Navbar() {
   const [scrolled, setScrolled] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const { theme, setTheme } = useTheme();
+  const { open: openContactModal } = useContactModal();
   // Prevent hydration mismatch for icon rendering
   const [mounted, setMounted] = useState(false);
   // The theme value is stored in the browser; defer its icon until hydration.
@@ -39,26 +41,9 @@ export default function Navbar() {
     };
   }, [mobileMenuOpen]);
 
-  const scrollToContact = (e?: React.MouseEvent) => {
-    if (e) e.preventDefault();
-    const contactForm = document.getElementById('contact-form');
-    if (contactForm) {
-      contactForm.scrollIntoView({ behavior: 'smooth' });
-    } else {
-      window.location.assign('/#contact-form');
-    }
-  };
-
-  const handleMobileStartProject = () => {
+  const openContact = () => {
     setMobileMenuOpen(false);
-    setTimeout(() => {
-      const contactForm = document.getElementById('contact-form');
-      if (contactForm) {
-        contactForm.scrollIntoView({ behavior: 'smooth' });
-      } else {
-        window.location.assign('/#contact-form');
-      }
-    }, 100);
+    openContactModal();
   };
 
   const navLinks = [
@@ -97,7 +82,7 @@ export default function Navbar() {
             >
               {mounted && (theme === 'dark' ? '☀️' : '🌙')}
             </button>
-            <Button variant="primary" onClick={scrollToContact}>Discuss Your Project</Button>
+            <Button variant="primary" onClick={openContact}>Discuss Your Project</Button>
           </div>
         </nav>
 
@@ -139,7 +124,7 @@ export default function Navbar() {
              >
                {mounted && (theme === 'dark' ? '☀️' : '🌙')}
              </button>
-             <Button variant="primary" onClick={handleMobileStartProject} style={{ flex: 1 }}>Discuss Project</Button>
+             <Button variant="primary" onClick={openContact} style={{ flex: 1 }}>Discuss Project</Button>
           </li>
         </ul>
       </div>

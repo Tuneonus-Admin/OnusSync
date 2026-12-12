@@ -9,7 +9,7 @@ export const siteConfig = {
   ogImageHeight: 630,
   ogImageType: "image/jpeg",
   // Bump this when page content changes, so search engines see a fresh lastmod in the sitemap.
-  lastUpdated: "2026-12-11",
+  lastUpdated: "2026-12-13",
   sameAs: [
     "https://www.linkedin.com/in/tuneonus/",
     "https://www.instagram.com/tuneonus",

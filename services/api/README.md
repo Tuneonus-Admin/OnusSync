@@ -13,44 +13,26 @@ api/
 └── README.md          # Documentation
 ```
 
-## Local Development
+## Stack
+TypeScript + Express. Source in `src/`, compiled to `dist/`.
 
-1. Navigate to the api directory:
-   ```bash
-   cd api
-   ```
-2. Install dependencies:
-   ```bash
-   npm install
-   ```
-3. Copy `.env.example` to `.env`:
-   ```bash
-   cp .env.example .env
-   ```
-4. Start the development server:
-   ```bash
-   npm run dev
-   ```
+## Scripts
+- `npm run dev` - run with auto-reload (tsx)
+- `npm run lint` - type check (`tsc --noEmit`)
+- `npm test` - API tests (node:test)
+- `npm run build` - compile to `dist/`
+- `npm start` - run compiled `dist/server.js`
 
-## Render Deployment
+## Endpoints
+- `GET /health`, `GET /api/home`
+- `POST /api/leads` - website contact form. zod validation, honeypot field `website`, 5 requests per 15 min per IP, stores a salted `ip_hash` (never the raw IP), emails an alert to `LEADS_ALERT_TO` and an auto-reply to the visitor via Resend. Email failures are saved on the lead (`alert_status`, `autoreply_status`, `*_error`).
+- `POST /api/contact` - legacy, still works.
 
-1. Create a new **Web Service** on Render.
-2. Connect your GitHub repository.
-3. In the setup, configure the following:
-   - **Root Directory**: `api` (if you are deploying from a monorepo, specify `api` as the root)
-   - **Environment**: Node
-   - **Build Command**: `npm install`
-   - **Start Command**: `npm start`
-4. Add Environment Variables on Render:
-   - `PORT`: (Render will assign this automatically, but you can set it if needed)
+## Environment
+See `.env.example`. Never commit `.env`.
 
-## Frontend Example Fetch
-
-Here is how you can fetch data from the backend in your frontend application:
-
-```javascript
-fetch("https://api.tuneonus.com/api/home")
-  .then(response => response.json())
-  .then(data => console.log(data))
-  .catch(error => console.error("Error:", error));
-```
+## Render
+- **Root Directory**: `services/api`
+- **Build Command**: `npm install --include=dev && npm run build`
+- **Start Command**: `npm start`
+- Env vars: `DATABASE_URL`, `RESEND_API_KEY`, `IP_HASH_SALT`, `TRUST_PROXY=1`, optional `LEADS_ALERT_TO`, `MAIL_FROM`.

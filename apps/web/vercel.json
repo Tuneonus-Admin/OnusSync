@@ -1,0 +1,12 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "redirects": [
+    { "source": "/apps/onusfit", "destination": "/apps/fitonus", "permanent": true },
+    { "source": "/privacy/onusfit", "destination": "/privacy/fitonus", "permanent": true },
+    { "source": "/onusfit/privacy-policy", "destination": "/privacy/fitonus", "permanent": true },
+    { "source": "/onusfit/terms", "destination": "/fitonus/terms", "permanent": true },
+    { "source": "/onusfit/support", "destination": "/fitonus/support", "permanent": true },
+    { "source": "/onusfit/delete-account", "destination": "/fitonus/delete-account", "permanent": true },
+    { "source": "/fitonus/privacy-policy", "destination": "/privacy/fitonus", "permanent": true }
+  ]
+}

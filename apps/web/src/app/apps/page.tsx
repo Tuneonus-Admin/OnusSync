@@ -9,16 +9,16 @@ import { absoluteUrl } from '@/shared/lib/site';
 
 export const metadata: Metadata = {
   title: { absolute: 'Apps | TuneOnus' },
-  description: 'Explore TuneOnus apps: OnusFit for AI-powered fitness, PaisiQ for personal finance, and TuneStack for offline inventory management.',
+  description: 'Explore TuneOnus apps: FitOnus for AI-powered fitness, PaisiQ for personal finance, and TuneStack for offline inventory management.',
   alternates: { canonical: '/apps' },
   openGraph: {
     title: 'Apps | TuneOnus',
-    description: 'Explore TuneOnus apps: OnusFit for AI-powered fitness, PaisiQ for personal finance, and TuneStack for offline inventory management.',
+    description: 'Explore TuneOnus apps: FitOnus for AI-powered fitness, PaisiQ for personal finance, and TuneStack for offline inventory management.',
     url: absoluteUrl('/apps'),
   },
   twitter: {
     title: 'Apps | TuneOnus',
-    description: 'Explore TuneOnus apps: OnusFit for AI-powered fitness, PaisiQ for personal finance, and TuneStack for offline inventory management.',
+    description: 'Explore TuneOnus apps: FitOnus for AI-powered fitness, PaisiQ for personal finance, and TuneStack for offline inventory management.',
   },
 };
 
@@ -31,7 +31,7 @@ export default function AppsPage() {
           <div className={design.intro}>
             <p className={design.eyebrow}>BUILT BY TUNEONUS</p>
             <h1>Small apps.<br /><span className="text-gradient">Everyday possibilities.</span></h1>
-            <p className={styles.description}>Explore OnusFit for fitness and nutrition coaching, PaisiQ for personal finance, and TuneStack for business inventory management.</p>
+            <p className={styles.description}>Explore FitOnus for fitness and nutrition coaching, PaisiQ for personal finance, and TuneStack for business inventory management.</p>
           </div>
           <section className={design.collection} aria-labelledby="available-apps-title">
             <div className={design.collectionHeader}>

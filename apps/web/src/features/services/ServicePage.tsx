@@ -2,13 +2,20 @@ import Link from 'next/link';
 import type { ServicePage as ServicePageData } from '@/features/services/content/services';
 import { servicesBySlug } from '@/features/services/content/services';
 import { apps } from '@/features/products/content/apps';
+import { caseStudiesBySlug } from '@/features/case-studies/content/caseStudies';
+import type { CityPage } from './content/cities';
+import { citiesForService } from './content/cities';
+import Contact from '@/features/contact/Contact';
 import Navbar from '@/shared/layout/Navbar';
 import Footer from '@/shared/layout/Footer';
 import Process from '@/features/home/Process';
 import { ScrollReveal } from '@/shared/ui/ScrollReveal';
 import styles from './ServicePage.module.css';
 
-export default function ServicePage({ service }: { service: ServicePageData }) {
+export default function ServicePage({ service, city }: { service: ServicePageData; city?: CityPage }) {
+  const where = city ? ` in ${city.name}` : '';
+  const cities = city ? [] : citiesForService(service.slug);
+  const faqs = [...service.faqs, ...(city?.faqs ?? [])];
   return (
     <>
       <Navbar />
@@ -18,20 +25,40 @@ export default function ServicePage({ service }: { service: ServicePageData }) {
             <nav aria-label="Breadcrumb" className={styles.breadcrumbs}>
               <Link href="/">Home</Link><span aria-hidden="true">/</span>
               <Link href="/services">Services</Link><span aria-hidden="true">/</span>
-              <span aria-current="page">{service.shortName}</span>
+              {city ? (
+                <>
+                  <Link href={`/services/${service.slug}`}>{service.shortName}</Link><span aria-hidden="true">/</span>
+                  <span aria-current="page">{city.name}</span>
+                </>
+              ) : (
+                <span aria-current="page">{service.shortName}</span>
+              )}
             </nav>
             <div className={styles.heroContent}>
               <span className={styles.eyebrow}>{service.eyebrow}</span>
-              <h1>{service.name}</h1>
+              <h1>{city ? `${service.shortName} in ${city.name}` : service.name}</h1>
               <p className={styles.lead}>{service.hero}</p>
-              <p className={styles.intro}>{service.description}</p>
+              <p className={styles.intro}>{city ? city.intro : service.description}</p>
               <div className={styles.actions}>
-                <Link href="/#contact-form" className={styles.primaryAction}>Discuss Your Project</Link>
+                <a href="#contact-form" className={styles.primaryAction}>Discuss Your Project</a>
                 <Link href="/services" className={styles.secondaryAction}>Explore All Services</Link>
               </div>
             </div>
           </div>
         </section>
+
+        {city && (
+          <section className="section">
+            <div className="container">
+              <article className={styles.cityPanel}>
+                <span className={styles.panelLabel}>{city.region}, {city.country}</span>
+                <h2>Working with teams in {city.name}</h2>
+                <p>{city.intro}</p>
+                <p>Planning, reviews and handoff can happen online, at times that suit your team.</p>
+              </article>
+            </div>
+          </section>
+        )}
 
         <section className="section">
           <div className={`container ${styles.twoColumn}`}>
@@ -91,14 +118,17 @@ export default function ServicePage({ service }: { service: ServicePageData }) {
             <div className="container">
               <SectionHeading title="Built by TuneOnus" description={`Our own apps that use the same ${service.shortName.toLowerCase()} skills.`} />
               <div className={styles.relatedGrid}>
-                {apps.filter((app) => service.examples?.includes(app.slug)).map((app) => (
-                  <Link key={app.slug} href={app.detailsPath} className={styles.relatedCard}>
-                    <span>Android · {app.category}</span>
-                    <h3>{app.name}</h3>
-                    <p>{app.tagline}</p>
-                    <strong>Explore {app.name} <span aria-hidden="true">→</span></strong>
-                  </Link>
-                ))}
+                {apps.filter((app) => service.examples?.includes(app.slug)).map((app) => {
+                  const study = caseStudiesBySlug[app.slug];
+                  return (
+                    <Link key={app.slug} href={study ? `/case-studies/${app.slug}` : app.detailsPath} className={styles.relatedCard}>
+                      <span>Android · {app.category}</span>
+                      <h3>{app.name}</h3>
+                      <p>{app.tagline}</p>
+                      <strong>{study ? 'Read the case study' : `Explore ${app.name}`} <span aria-hidden="true">→</span></strong>
+                    </Link>
+                  );
+                })}
               </div>
             </div>
           </section>
@@ -106,9 +136,9 @@ export default function ServicePage({ service }: { service: ServicePageData }) {
 
         <section className={`section ${styles.altSection}`}>
           <div className={`container ${styles.faqContainer}`}>
-            <SectionHeading title={`${service.shortName} FAQ`} description={`Common questions about ${service.shortName.toLowerCase()} with TuneOnus.`} />
+            <SectionHeading title={`${service.shortName} FAQ`} description={`Common questions about ${service.shortName.toLowerCase()} with TuneOnus${where}.`} />
             <div className={styles.faqList}>
-              {service.faqs.map((faq) => (
+              {faqs.map((faq) => (
                 <details key={faq.question} className={styles.faqItem}>
                   <summary>{faq.question}</summary>
                   <p>{faq.answer}</p>
@@ -117,6 +147,19 @@ export default function ServicePage({ service }: { service: ServicePageData }) {
             </div>
           </div>
         </section>
+
+        {cities.length > 0 && (
+          <section className="section">
+            <div className="container">
+              <SectionHeading title="Locations" description={`${service.shortName} for teams in these cities.`} />
+              <ul className={styles.tags} aria-label="Locations">
+                {cities.map((c) => (
+                  <li key={c.slug}><Link href={`/services/${service.slug}/${c.slug}`}>{service.shortName} in {c.name}</Link></li>
+                ))}
+              </ul>
+            </div>
+          </section>
+        )}
 
         <section className="section">
           <div className="container">
@@ -137,16 +180,7 @@ export default function ServicePage({ service }: { service: ServicePageData }) {
           </div>
         </section>
 
-        <section className={styles.ctaSection}>
-          <div className={`container ${styles.cta}`}>
-            <div>
-              <span className={styles.eyebrow}>Start with context</span>
-              <h2>Discuss Your {service.shortName} Project</h2>
-              <p>Share your product goal, users, current stage, constraints, and the technical support you need.</p>
-            </div>
-            <Link href="/#contact-form" className={styles.primaryAction}>Contact TuneOnus</Link>
-          </div>
-        </section>
+        <Contact />
       </main>
       <Footer />
     </>

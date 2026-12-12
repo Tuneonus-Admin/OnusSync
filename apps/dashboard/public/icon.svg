@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <defs>
+    <linearGradient id="brand" x1="96" y1="80" x2="424" y2="432" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#8B5CF6"/>
+      <stop offset="1" stop-color="#22D3EE"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="512" height="512" rx="128" fill="#0B1220"/>
+  <rect x="18" y="18" width="476" height="476" rx="110" fill="none" stroke="#FFFFFF" stroke-opacity=".08" stroke-width="12"/>
+
+  <!-- TuneOnus monogram: primary T with a compact subscript o. -->
+  <path d="M96 142H330M213 142V374" fill="none" stroke="#F8FAFC" stroke-width="58" stroke-linecap="round"/>
+  <rect x="310" y="270" width="122" height="122" rx="54" fill="none" stroke="url(#brand)" stroke-width="36"/>
+</svg>

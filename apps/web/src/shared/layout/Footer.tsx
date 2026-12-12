@@ -6,6 +6,7 @@ import dynamic from 'next/dynamic';
 import styles from './Footer.module.css';
 import { canUseWebGL } from '@/shared/lib/webgl';
 import SocialLinks from '@/shared/ui/SocialLinks';
+import { serviceNav } from '@/features/services/content/serviceNav';
 
 const FooterWave = dynamic(() => import('@/shared/three/FooterWave'), { ssr: false });
 
@@ -49,9 +50,19 @@ export default function Footer() {
               <li><Link href="/#about">About</Link></li>
               <li><Link href="/services">Services</Link></li>
               <li><Link href="/apps">Apps</Link></li>
+              <li><Link href="/case-studies">Case Studies</Link></li>
               <li><Link href="/#portfolio">Portfolio</Link></li>
               <li><Link href="/#faq">FAQ</Link></li>
               <li><Link href="/#contact-form">Contact</Link></li>
+            </ul>
+          </div>
+
+          <div className={styles.linksCol}>
+            <h2 className={styles.columnTitle}>Services</h2>
+            <ul className={styles.linkList}>
+              {serviceNav.map(({ slug, shortName }) => (
+                <li key={slug}><Link href={`/services/${slug}`}>{shortName}</Link></li>
+              ))}
             </ul>
           </div>
 
@@ -70,7 +81,7 @@ export default function Footer() {
             <Link href="/privacy">Privacy Policy</Link>
             <Link href="/privacy/paisiq">PaisiQ Privacy</Link>
             <Link href="/privacy/tunestack">TuneStack Privacy</Link>
-            <Link href="/privacy/onusfit">OnusFit Privacy</Link>
+            <Link href="/privacy/fitonus">FitOnus Privacy</Link>
             <Link href="/terms">Terms of Service</Link>
           </div>
         </div>

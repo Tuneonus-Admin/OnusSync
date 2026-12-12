@@ -10,6 +10,9 @@ import { createAuthRouter } from './auth/routes';
 import type { AdminStore } from './auth/store';
 import { createAdminRouter } from './admin/routes';
 import type { LeadAdminStore } from './admin/store';
+import { createAdminBlogRouter, createPublicBlogRouter, type Rebuild } from './blog/routes';
+import type { BlogStore } from './blog/store';
+import { triggerSiteRebuild } from './blog/siteUpdate';
 
 const allowedOrigins = ['https://tuneonus.com', 'https://www.tuneonus.com', 'http://localhost:3000'];
 
@@ -19,6 +22,8 @@ export function createApp(deps: {
   rateLimitMax?: number;
   // Admin dashboard API. Left out in tests that only cover the public lead form.
   admin?: { users: AdminStore; leads: LeadAdminStore; loginLimitMax?: number };
+  // Blog: public read routes, plus admin routes when `admin` is set.
+  blog?: { store: BlogStore; rebuild?: Rebuild };
 }) {
   const app = express();
   if (config.trustProxy) app.set('trust proxy', config.trustProxy);
@@ -38,6 +43,8 @@ export function createApp(deps: {
     // Lets the dashboard send its refresh cookie to /api/auth.
     credentials: true,
   }));
+  // Blog posts can be long, so the admin blog routes take bigger bodies than the rest of the API.
+  app.use('/api/admin/blog', express.json({ limit: '1mb' }));
   app.use(express.json({ limit: '20kb' }));
 
   app.get('/health', (_req, res) => { res.status(200).json({ status: 'ok' }); });
@@ -58,8 +65,10 @@ export function createApp(deps: {
 
   if (deps.admin) {
     app.use('/api/auth', createAuthRouter(deps.admin.users, deps.admin.loginLimitMax));
+    if (deps.blog) app.use('/api/admin/blog', createAdminBlogRouter(deps.blog.store, deps.blog.rebuild ?? triggerSiteRebuild));
     app.use('/api/admin', createAdminRouter(deps.admin.leads));
   }
+  if (deps.blog) app.use('/api/blog', createPublicBlogRouter(deps.blog.store));
 
   // Bad JSON and other errors: never leak internals.
   app.use((err: unknown, _req: express.Request, res: express.Response, _next: express.NextFunction) => {

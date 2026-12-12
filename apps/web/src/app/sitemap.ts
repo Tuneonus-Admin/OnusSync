@@ -3,10 +3,12 @@ import { absoluteUrl, siteConfig } from '@/shared/lib/site';
 import { servicePages } from '@/features/services/content/services';
 import { cityServicePairs } from '@/features/services/content/cities';
 import { caseStudies } from '@/features/case-studies/content/caseStudies';
+import { getPosts } from '@/features/blog/blogApi';
 export const dynamic = 'force-static';
  
-export default function sitemap(): MetadataRoute.Sitemap {
+export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const lastModified = new Date(siteConfig.lastUpdated);
+  const posts = await getPosts();
   const entries: MetadataRoute.Sitemap = [
     { url: absoluteUrl('/'), changeFrequency: 'monthly', priority: 1 },
     { url: absoluteUrl('/services'), changeFrequency: 'monthly', priority: 0.9 },
@@ -39,5 +41,14 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { url: absoluteUrl('/fitonus/support'), changeFrequency: 'yearly', priority: 0.3 },
     { url: absoluteUrl('/terms'), changeFrequency: 'yearly', priority: 0.2 },
   ];
-  return entries.map((entry) => ({ ...entry, lastModified }));
+  const blog: MetadataRoute.Sitemap = [
+    { url: absoluteUrl('/blog'), changeFrequency: 'weekly', priority: 0.7, lastModified: posts[0] ? new Date(posts[0].updatedAt) : lastModified },
+    ...posts.map((post) => ({
+      url: absoluteUrl(`/blog/${post.slug}`),
+      changeFrequency: 'monthly' as const,
+      priority: 0.6,
+      lastModified: new Date(post.updatedAt),
+    })),
+  ];
+  return [...entries.map((entry) => ({ ...entry, lastModified })), ...blog];
 }

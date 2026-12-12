@@ -25,4 +25,6 @@ export const config = {
   loginRateLimit: { windowMs: 15 * 60 * 1000, max: 10 },
   // Dashboard charts group leads by day in this time zone.
   dashboardTimeZone: process.env.DASHBOARD_TZ || 'Asia/Kolkata',
+  // Vercel Deploy Hook for the www.tuneonus.com project. Called when a published blog post changes.
+  webDeployHookUrl: process.env.WEB_DEPLOY_HOOK_URL ?? '',
 };

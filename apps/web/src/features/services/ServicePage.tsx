@@ -54,7 +54,7 @@ export default function ServicePage({ service, city }: { service: ServicePageDat
                 <span className={styles.panelLabel}>{city.region}, {city.country}</span>
                 <h2>Working with teams in {city.name}</h2>
                 <p>{city.intro}</p>
-                <p>TuneOnus works remotely, so planning, reviews and handoff happen online at times that suit your team.</p>
+                <p>Planning, reviews and handoff can happen online, at times that suit your team.</p>
               </article>
             </div>
           </section>

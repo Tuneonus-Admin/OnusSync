@@ -8,9 +8,8 @@ import { servicesBySlug } from './services';
  * intro text written for that city (no copied or duplicate text across cities),
  * so search engines do not treat the pages as thin duplicates.
  *
- * The route lives in app/services/[slug]/_[city] (the underscore keeps it off,
- * because a static export cannot build a dynamic route with no pages).
- * After adding the first city, rename that folder to [city].
+ * Note: a static export cannot build app/services/[slug]/[city] with an empty
+ * list, so keep at least one city here (or rename the folder to _[city]).
  *
  * Example shape (do not uncomment until the city and text are real):
  * {
@@ -35,7 +34,20 @@ export type CityPage = {
   faqs?: ServiceFaq[];
 };
 
-export const cityPages: CityPage[] = [];
+export const cityPages: CityPage[] = [
+  {
+    slug: 'chennai',
+    name: 'Chennai',
+    region: 'Tamil Nadu',
+    country: 'India',
+    intro: 'TuneOnus helps startups and businesses in Chennai plan and build AI features, web and mobile apps, SaaS products and backend systems, from the first idea to launch.',
+    services: ['ai-development', 'ai-agent-development', 'web-development', 'mobile-development', 'saas-development', 'backend-api-development'],
+    faqs: [
+      { question: 'Can a Chennai business work with TuneOnus online?', answer: 'Yes. Planning, progress reviews and handoff can all happen online, at times that suit your team.' },
+      { question: 'How does a project with a Chennai team begin?', answer: 'Share your product goal, users, current stage and the help you need through the contact form. TuneOnus replies with questions and a suggested next step.' },
+    ],
+  },
+];
 
 export const citiesBySlug = Object.fromEntries(
   cityPages.map((city) => [city.slug, city]),

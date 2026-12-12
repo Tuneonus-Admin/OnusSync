@@ -96,3 +96,53 @@ export function caseStudyJsonLd(study: CaseStudyLike) {
     },
   ];
 }
+
+type ServiceLike = { slug: string; name: string; shortName: string; description: string; faqs: { question: string; answer: string }[] };
+type CityLike = { slug: string; name: string; region: string; country: string; faqs?: { question: string; answer: string }[] };
+
+/** BreadcrumbList + Service + FAQPage for a service page, optionally for one city. */
+export function serviceJsonLd(service: ServiceLike, city?: CityLike) {
+  const servicePath = `/services/${service.slug}`;
+  const url = absoluteUrl(city ? `${servicePath}/${city.slug}` : servicePath);
+  const faqs = [...service.faqs, ...(city?.faqs ?? [])];
+  const crumbs = [
+    { name: 'Home', item: siteConfig.url },
+    { name: 'Services', item: absoluteUrl('/services') },
+    { name: service.shortName, item: absoluteUrl(servicePath) },
+    ...(city ? [{ name: city.name, item: url }] : []),
+  ];
+  return [
+    {
+      '@context': 'https://schema.org',
+      '@type': 'BreadcrumbList',
+      itemListElement: crumbs.map((crumb, index) => ({ '@type': 'ListItem', position: index + 1, ...crumb })),
+    },
+    {
+      '@context': 'https://schema.org',
+      '@type': 'Service',
+      name: city ? `${service.shortName} in ${city.name}` : service.name,
+      description: service.description,
+      url,
+      provider: { '@id': `${siteConfig.url}/#organization` },
+      serviceType: service.shortName,
+      ...(city
+        ? {
+            areaServed: {
+              '@type': 'City',
+              name: city.name,
+              containedInPlace: { '@type': 'AdministrativeArea', name: `${city.region}, ${city.country}` },
+            },
+          }
+        : {}),
+    },
+    {
+      '@context': 'https://schema.org',
+      '@type': 'FAQPage',
+      mainEntity: faqs.map(({ question, answer }) => ({
+        '@type': 'Question',
+        name: question,
+        acceptedAnswer: { '@type': 'Answer', text: answer },
+      })),
+    },
+  ];
+}

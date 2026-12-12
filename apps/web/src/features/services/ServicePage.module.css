@@ -1,5 +1,6 @@
 .main { position: relative; z-index: 1; overflow: hidden; }
-.hero { padding: 8.5rem 0 5rem; background: radial-gradient(circle at 70% 20%, rgba(34,211,238,.12), transparent 35%), radial-gradient(circle at 20% 10%, rgba(37,99,235,.16), transparent 38%); border-bottom: 1px solid var(--border-color); }
+.hero { position: relative; isolation: isolate; padding: 8.5rem 0 5rem; background: radial-gradient(circle at 70% 20%, color-mix(in srgb, var(--accent-color) 12%, transparent), transparent 35%), radial-gradient(circle at 20% 10%, color-mix(in srgb, var(--secondary-color) 16%, transparent), transparent 38%); border-bottom: 1px solid var(--border-color); }
+.hero::before { content: ''; position: absolute; inset: 0; z-index: -1; background-image: linear-gradient(var(--border-color) 1px, transparent 1px), linear-gradient(90deg, var(--border-color) 1px, transparent 1px); background-size: 48px 48px; opacity: .35; mask-image: radial-gradient(ellipse at 60% 30%, black, transparent 70%); pointer-events: none; }
 .breadcrumbs { display: flex; flex-wrap: wrap; gap: .55rem; margin-bottom: 2.5rem; color: var(--text-muted); font-size: .875rem; }
 .breadcrumbs a:hover { color: var(--accent-color); }
 .heroContent { max-width: 850px; }
@@ -15,8 +16,12 @@
 .twoColumn { display: grid; gap: 1.25rem; }
 .panel { height: 100%; padding: clamp(1.5rem,4vw,2.5rem); background: var(--card-bg); border: 1px solid var(--border-color); border-radius: var(--radius-lg); }
 .panel h2 { font-size: 1.75rem; }
-.panel p,.sectionHeading p,.relatedCard p,.cta p { color: var(--text-muted); }
-.highlightPanel { background: linear-gradient(145deg, rgba(37,99,235,.12), rgba(34,211,238,.06)), var(--card-bg); }
+.panel p,.sectionHeading p,.relatedCard p { color: var(--text-muted); }
+.highlightPanel { background: var(--gradient-soft), var(--card-bg); }
+.cityPanel { max-width: 900px; padding: clamp(1.5rem,4vw,2.5rem); background: var(--card-bg); border: 1px solid var(--border-color); border-left: 3px solid var(--accent-color); border-radius: var(--radius-lg); }
+.cityPanel h2 { font-size: 1.75rem; }
+.cityPanel p { color: var(--text-muted); margin-top: .75rem; }
+.tags a:hover { color: var(--accent-color); }
 .altSection { background: color-mix(in srgb, var(--hover-bg) 65%, transparent); border-block: 1px solid var(--border-color); }
 .sectionHeading { max-width: 720px; margin-bottom: 2.5rem; }
 .sectionHeading p { font-size: 1.05rem; }
@@ -37,9 +42,5 @@
 .relatedCard > span { color: var(--accent-color); font-size: .7rem; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; }
 .relatedCard h3 { margin-top: .7rem; }
 .relatedCard strong { display: inline-block; margin-top: 1rem; font-size: .9rem; }
-.ctaSection { padding: var(--spacing-lg) 0; }
-.cta { display: flex; flex-direction: column; gap: 1.5rem; padding: clamp(1.5rem,5vw,3rem); align-items: flex-start; background: linear-gradient(135deg, rgba(37,99,235,.14), rgba(34,211,238,.08)), var(--card-bg); border: 1px solid var(--border-color); border-radius: var(--radius-lg); }
-.cta h2 { margin-bottom: .5rem; }
 @media (min-width: 700px) { .twoColumn { grid-template-columns: repeat(2,minmax(0,1fr)); } .featureGrid { grid-template-columns: repeat(2,minmax(0,1fr)); } .industryGrid { grid-template-columns: repeat(3,minmax(0,1fr)); } .relatedGrid { grid-template-columns: repeat(3,minmax(0,1fr)); } }
-@media (min-width: 900px) { .cta { flex-direction: row; align-items: center; justify-content: space-between; } }
-@media (prefers-reduced-motion: reduce) { .primaryAction,.secondaryAction,.relatedCard { transition: none; } }
+@media (min-width: 900px) { @media (prefers-reduced-motion: reduce) { .primaryAction,.secondaryAction,.relatedCard { transition: none; } }

@@ -1,6 +1,7 @@
 import type { MetadataRoute } from 'next'
 import { absoluteUrl, siteConfig } from '@/shared/lib/site';
 import { servicePages } from '@/features/services/content/services';
+import { cityServicePairs } from '@/features/services/content/cities';
 import { caseStudies } from '@/features/case-studies/content/caseStudies';
 export const dynamic = 'force-static';
  
@@ -13,6 +14,11 @@ export default function sitemap(): MetadataRoute.Sitemap {
       url: absoluteUrl(`/services/${slug}`),
       changeFrequency: 'monthly' as const,
       priority: 0.8,
+    })),
+    ...cityServicePairs.map(({ slug, city }) => ({
+      url: absoluteUrl(`/services/${slug}/${city}`),
+      changeFrequency: 'monthly' as const,
+      priority: 0.6,
     })),
     { url: absoluteUrl('/case-studies'), changeFrequency: 'monthly', priority: 0.8 },
     ...caseStudies.map(({ slug }) => ({

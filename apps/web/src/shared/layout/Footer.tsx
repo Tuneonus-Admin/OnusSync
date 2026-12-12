@@ -6,6 +6,7 @@ import dynamic from 'next/dynamic';
 import styles from './Footer.module.css';
 import { canUseWebGL } from '@/shared/lib/webgl';
 import SocialLinks from '@/shared/ui/SocialLinks';
+import { serviceNav } from '@/features/services/content/serviceNav';
 
 const FooterWave = dynamic(() => import('@/shared/three/FooterWave'), { ssr: false });
 
@@ -53,6 +54,15 @@ export default function Footer() {
               <li><Link href="/#portfolio">Portfolio</Link></li>
               <li><Link href="/#faq">FAQ</Link></li>
               <li><Link href="/#contact-form">Contact</Link></li>
+            </ul>
+          </div>
+
+          <div className={styles.linksCol}>
+            <h2 className={styles.columnTitle}>Services</h2>
+            <ul className={styles.linkList}>
+              {serviceNav.map(({ slug, shortName }) => (
+                <li key={slug}><Link href={`/services/${slug}`}>{shortName}</Link></li>
+              ))}
             </ul>
           </div>
 

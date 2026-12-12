@@ -78,6 +78,7 @@
   --success: #22c55e;
   --warning: #f59e0b;
   --on-accent: #ffffff;
+  --secondary-hover: color-mix(in srgb, var(--secondary-color) 85%, black);
   --success-bg: color-mix(in srgb, var(--success) 12%, transparent);
   --warning-bg: color-mix(in srgb, var(--warning) 12%, transparent);
   --info-bg: color-mix(in srgb, var(--secondary-color) 14%, transparent);
@@ -132,8 +133,8 @@ button:disabled { cursor: not-allowed; opacity: 0.55; }
   transition: background var(--transition-fast), border-color var(--transition-fast);
 }
 .btn:hover:not(:disabled) { background: var(--hover-bg); }
-.btn-primary { background: var(--gradient-accent); border-color: transparent; color: var(--on-accent); }
-.btn-primary:hover:not(:disabled) { background: var(--gradient-accent); box-shadow: var(--shadow-glow); }
+.btn-primary { background: var(--secondary-color); border-color: transparent; color: var(--on-accent); }
+.btn-primary:hover:not(:disabled) { background: var(--secondary-hover); }
 .btn-danger { background: var(--danger); border-color: transparent; color: var(--on-accent); }
 .btn-danger:hover:not(:disabled) { background: var(--danger); box-shadow: var(--shadow-md); }
 .btn-icon { width: var(--control-height); padding: 0; }

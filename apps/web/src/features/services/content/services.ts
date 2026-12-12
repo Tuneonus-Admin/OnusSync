@@ -44,7 +44,7 @@ export const servicePages: ServicePage[] = [
       { question: 'How does an AI development project begin?', answer: 'It begins by clarifying the user problem, approved data, desired output, workflow constraints, and where human review is required before selecting an implementation approach.' },
     ],
     related: ['ai-agent-development', 'backend-api-development', 'saas-development'],
-    examples: ['onusfit'],
+    examples: ['fitonus'],
   },
   {
     slug: 'ai-agent-development',
@@ -108,7 +108,7 @@ export const servicePages: ServicePage[] = [
       { question: 'Does mobile development include release support?', answer: 'The service can include testing, production preparation, and release support. Exact responsibilities should be defined in the project scope.' },
     ],
     related: ['backend-api-development', 'web-development', 'saas-development'],
-    examples: ['paisiq', 'tunestack', 'onusfit'],
+    examples: ['paisiq', 'tunestack', 'fitonus'],
   },
   {
     slug: 'saas-development',

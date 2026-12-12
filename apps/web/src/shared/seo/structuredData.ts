@@ -4,7 +4,7 @@ import { absoluteUrl, siteConfig } from '@/shared/lib/site';
 const appCategories: Record<string, string> = {
   paisiq: 'FinanceApplication',
   tunestack: 'BusinessApplication',
-  onusfit: 'HealthApplication',
+  fitonus: 'HealthApplication',
 };
 
 /** MobileApplication + BreadcrumbList structured data for an app detail page. */

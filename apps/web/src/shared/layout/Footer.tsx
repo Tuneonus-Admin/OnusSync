@@ -71,7 +71,7 @@ export default function Footer() {
             <Link href="/privacy">Privacy Policy</Link>
             <Link href="/privacy/paisiq">PaisiQ Privacy</Link>
             <Link href="/privacy/tunestack">TuneStack Privacy</Link>
-            <Link href="/privacy/onusfit">OnusFit Privacy</Link>
+            <Link href="/privacy/fitonus">FitOnus Privacy</Link>
             <Link href="/terms">Terms of Service</Link>
           </div>
         </div>

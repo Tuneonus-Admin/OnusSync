@@ -141,8 +141,8 @@ export const caseStudies: CaseStudy[] = [
     ],
   },
   {
-    slug: 'onusfit',
-    name: 'OnusFit',
+    slug: 'fitonus',
+    name: 'FitOnus',
     headline: 'A fitness companion with a Gemini-powered AI coach.',
     summary:
       'An Android fitness app to track workouts, log meals by barcode, photo or voice, follow body progress and get coaching from an AI coach.',
@@ -150,8 +150,8 @@ export const caseStudies: CaseStudy[] = [
     industry: 'Health & fitness',
     platform: 'Android',
     status: 'Coming soon',
-    image: { src: '/apps/onusfit/showcase.png', width: 1774, height: 887, alt: 'OnusFit AI fitness app screens' },
-    links: [{ label: 'App details', href: '/apps/onusfit' }],
+    image: { src: '/apps/fitonus/showcase.png', width: 1774, height: 887, alt: 'FitOnus AI fitness app screens' },
+    links: [{ label: 'App details', href: '/apps/fitonus' }],
     challenge: [
       'People switch between separate apps for workouts, food logging and progress, and lose the full picture.',
       'Generic workout plans do not answer the questions people have in the middle of a session.',
@@ -170,7 +170,6 @@ export const caseStudies: CaseStudy[] = [
     stack: ['Android', 'Google Gemini', 'Firebase Cloud Messaging'],
     outcome: ['Coming soon to Google Play.'],
     todo: [
-      'Confirm the public name: the site uses OnusFit (FitOnus links redirect to it)',
       'Tech stack: app framework, language and backend',
       'Expected launch date',
     ],

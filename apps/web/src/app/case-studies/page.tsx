@@ -9,7 +9,7 @@ import { caseStudyListJsonLd } from '@/shared/seo/structuredData';
 import { createPageMetadata } from '@/shared/seo/metadata';
 
 const description =
-  'Case studies of products TuneOnus designed and built: OnusSync AI automation, PaisiQ expense tracker, TuneStack inventory app and OnusFit AI fitness app.';
+  'Case studies of products TuneOnus designed and built: OnusSync AI automation, PaisiQ expense tracker, TuneStack inventory app and FitOnus AI fitness app.';
 
 export const metadata: Metadata = {
   ...createPageMetadata('Case Studies', description, '/case-studies'),

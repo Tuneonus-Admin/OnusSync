@@ -1,5 +1,5 @@
 import { redirect } from 'next/navigation';
 
 export default function OnusFitPrivacyPolicyRedirect() {
-  redirect('/privacy/onusfit');
+  redirect('/privacy/fitonus');
 }

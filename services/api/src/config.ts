@@ -11,4 +11,18 @@ export const config = {
   // Render sits behind one proxy, so set TRUST_PROXY=1 there to get the real client IP.
   trustProxy: Number(process.env.TRUST_PROXY ?? 0),
   rateLimit: { windowMs: 15 * 60 * 1000, max: 5 },
+  // Admin dashboard (admin.tuneonus.com)
+  adminOrigins: (process.env.ADMIN_ORIGINS || 'https://admin.tuneonus.com')
+    .split(',').map((o) => o.trim()).filter(Boolean),
+  jwt: {
+    accessSecret: process.env.JWT_ACCESS_SECRET ?? '',
+    refreshSecret: process.env.JWT_REFRESH_SECRET ?? '',
+    accessExpiry: process.env.JWT_ACCESS_EXPIRY || '15m',
+    refreshExpiryDays: Number(process.env.JWT_REFRESH_EXPIRY_DAYS) || 7,
+  },
+  // Secure cookies need HTTPS. Keep 0 only for local development.
+  cookieSecure: process.env.COOKIE_SECURE !== '0',
+  loginRateLimit: { windowMs: 15 * 60 * 1000, max: 10 },
+  // Dashboard charts group leads by day in this time zone.
+  dashboardTimeZone: process.env.DASHBOARD_TZ || 'Asia/Kolkata',
 };

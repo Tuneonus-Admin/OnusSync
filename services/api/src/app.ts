@@ -6,10 +6,20 @@ import { getHome, submitContact } from './controllers/apiController';
 import { createLeadHandler } from './leads/controller';
 import type { LeadStore } from './leads/store';
 import type { Mailer } from './leads/email';
+import { createAuthRouter } from './auth/routes';
+import type { AdminStore } from './auth/store';
+import { createAdminRouter } from './admin/routes';
+import type { LeadAdminStore } from './admin/store';
 
 const allowedOrigins = ['https://tuneonus.com', 'https://www.tuneonus.com', 'http://localhost:3000'];
 
-export function createApp(deps: { store: LeadStore; mailer: Mailer; rateLimitMax?: number }) {
+export function createApp(deps: {
+  store: LeadStore;
+  mailer: Mailer;
+  rateLimitMax?: number;
+  // Admin dashboard API. Left out in tests that only cover the public lead form.
+  admin?: { users: AdminStore; leads: LeadAdminStore; loginLimitMax?: number };
+}) {
   const app = express();
   if (config.trustProxy) app.set('trust proxy', config.trustProxy);
 
@@ -17,13 +27,16 @@ export function createApp(deps: { store: LeadStore; mailer: Mailer; rateLimitMax
     origin(origin, callback) {
       // No origin = curl or server-to-server. Localhost and LAN are allowed for development.
       if (!origin || origin.startsWith('http://localhost') || origin.startsWith('http://192.168.')
-        || origin.startsWith('http://127.0.0.1') || allowedOrigins.includes(origin)) {
+        || origin.startsWith('http://127.0.0.1') || allowedOrigins.includes(origin)
+        || config.adminOrigins.includes(origin)) {
         callback(null, true);
       } else {
         console.warn(`Origin blocked by CORS: ${origin}`);
         callback(new Error('Not allowed by CORS'));
       }
     },
+    // Lets the dashboard send its refresh cookie to /api/auth.
+    credentials: true,
   }));
   app.use(express.json({ limit: '20kb' }));
 
@@ -42,6 +55,11 @@ export function createApp(deps: { store: LeadStore; mailer: Mailer; rateLimitMax
   app.get('/api/home', getHome);
   app.post('/api/contact', submitContact);
   app.post('/api/leads', leadLimiter, createLeadHandler(deps.store, deps.mailer));
+
+  if (deps.admin) {
+    app.use('/api/auth', createAuthRouter(deps.admin.users, deps.admin.loginLimitMax));
+    app.use('/api/admin', createAdminRouter(deps.admin.leads));
+  }
 
   // Bad JSON and other errors: never leak internals.
   app.use((err: unknown, _req: express.Request, res: express.Response, _next: express.NextFunction) => {

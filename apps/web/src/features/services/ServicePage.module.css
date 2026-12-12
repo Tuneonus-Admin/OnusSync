@@ -43,4 +43,4 @@
 .relatedCard h3 { margin-top: .7rem; }
 .relatedCard strong { display: inline-block; margin-top: 1rem; font-size: .9rem; }
 @media (min-width: 700px) { .twoColumn { grid-template-columns: repeat(2,minmax(0,1fr)); } .featureGrid { grid-template-columns: repeat(2,minmax(0,1fr)); } .industryGrid { grid-template-columns: repeat(3,minmax(0,1fr)); } .relatedGrid { grid-template-columns: repeat(3,minmax(0,1fr)); } }
-@media (min-width: 900px) { @media (prefers-reduced-motion: reduce) { .primaryAction,.secondaryAction,.relatedCard { transition: none; } }
+@media (prefers-reduced-motion: reduce) { .primaryAction,.secondaryAction,.relatedCard { transition: none; } }

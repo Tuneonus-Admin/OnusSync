@@ -51,6 +51,7 @@ export default function Footer() {
               <li><Link href="/services">Services</Link></li>
               <li><Link href="/apps">Apps</Link></li>
               <li><Link href="/case-studies">Case Studies</Link></li>
+              <li><Link href="/blog">Blog</Link></li>
               <li><Link href="/#portfolio">Portfolio</Link></li>
               <li><Link href="/#faq">FAQ</Link></li>
               <li><Link href="/#contact-form">Contact</Link></li>

@@ -4,7 +4,7 @@
 export const API_URL = (process.env.NEXT_PUBLIC_API_URL || "http://localhost:5000").replace(/\/$/, "");
 
 export class ApiError extends Error {
-  constructor(message: string, public status: number) {
+  constructor(message: string, public status: number, public fields?: Record<string, string>) {
     super(message);
   }
 }
@@ -35,7 +35,7 @@ async function raw<T>(path: string, init: RequestInit = {}): Promise<T> {
   if (accessToken) headers.set("Authorization", `Bearer ${accessToken}`);
   const res = await fetch(`${API_URL}/api${path}`, { ...init, headers, credentials: "include" });
   const body = await res.json().catch(() => ({}));
-  if (!res.ok) throw new ApiError(body.message || body.error || "Request failed", res.status);
+  if (!res.ok) throw new ApiError(body.message || body.error || "Request failed", res.status, body.fields);
   return body as T;
 }
 

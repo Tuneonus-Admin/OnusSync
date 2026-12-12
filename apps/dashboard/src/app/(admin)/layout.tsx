@@ -3,15 +3,16 @@
 import { useEffect, useState } from "react";
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
-import { ExternalLink, Inbox, LayoutDashboard, LogOut, Menu, X } from "lucide-react";
+import { ExternalLink, FileText, Inbox, LayoutDashboard, LogOut, Menu, X } from "lucide-react";
 import { useAuth } from "@/lib/auth";
 import ConfirmDialog from "@/components/ConfirmDialog";
 import styles from "./shell.module.css";
 
-// Blog, invoices and settings are added here in later steps.
+// Invoices and settings are added here in later steps.
 const NAV = [
   { href: "/dashboard", label: "Dashboard", icon: LayoutDashboard },
   { href: "/leads", label: "Leads", icon: Inbox },
+  { href: "/blog", label: "Blog", icon: FileText },
 ];
 
 export default function AdminLayout({ children }: { children: React.ReactNode }) {

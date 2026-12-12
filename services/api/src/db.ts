@@ -5,7 +5,7 @@ if (!config.databaseUrl) {
   console.error('Warning: DATABASE_URL environment variable is missing.');
 }
 
-export const sql = neon(config.databaseUrl || 'postgres://missing');
+export const sql = neon(config.databaseUrl || 'postgresql://missing:missing@localhost/missing');
 
 export async function initDb(): Promise<void> {
   try {

@@ -146,3 +146,66 @@ export function serviceJsonLd(service: ServiceLike, city?: CityLike) {
     },
   ];
 }
+
+type BlogPostLike = {
+  slug: string; title: string; excerpt: string; coverImageUrl: string | null; category: string | null;
+  authorName: string; publishedAt: string; updatedAt: string;
+};
+
+/** Blog + BreadcrumbList structured data for /blog. */
+export function blogListJsonLd(posts: BlogPostLike[]) {
+  const url = absoluteUrl('/blog');
+  return [
+    {
+      '@context': 'https://schema.org',
+      '@type': 'BreadcrumbList',
+      itemListElement: [
+        { '@type': 'ListItem', position: 1, name: 'Home', item: siteConfig.url },
+        { '@type': 'ListItem', position: 2, name: 'Blog', item: url },
+      ],
+    },
+    {
+      '@context': 'https://schema.org',
+      '@type': 'Blog',
+      name: 'TuneOnus Blog',
+      url,
+      publisher: { '@id': `${siteConfig.url}/#organization` },
+      blogPost: posts.map((post) => ({
+        '@type': 'BlogPosting',
+        headline: post.title,
+        url: absoluteUrl(`/blog/${post.slug}`),
+        datePublished: post.publishedAt,
+      })),
+    },
+  ];
+}
+
+/** BlogPosting + BreadcrumbList structured data for one post. */
+export function blogPostJsonLd(post: BlogPostLike) {
+  const url = absoluteUrl(`/blog/${post.slug}`);
+  return [
+    {
+      '@context': 'https://schema.org',
+      '@type': 'BreadcrumbList',
+      itemListElement: [
+        { '@type': 'ListItem', position: 1, name: 'Home', item: siteConfig.url },
+        { '@type': 'ListItem', position: 2, name: 'Blog', item: absoluteUrl('/blog') },
+        { '@type': 'ListItem', position: 3, name: post.title, item: url },
+      ],
+    },
+    {
+      '@context': 'https://schema.org',
+      '@type': 'BlogPosting',
+      headline: post.title,
+      description: post.excerpt,
+      url,
+      mainEntityOfPage: url,
+      image: post.coverImageUrl ?? absoluteUrl(siteConfig.ogImage),
+      datePublished: post.publishedAt,
+      dateModified: post.updatedAt,
+      ...(post.category ? { articleSection: post.category } : {}),
+      author: { '@type': 'Person', name: post.authorName },
+      publisher: { '@id': `${siteConfig.url}/#organization` },
+    },
+  ];
+}

@@ -51,6 +51,7 @@ export default function Navbar() {
     { name: 'Services', href: '/services' },
     { name: 'Apps', href: '/apps' },
     { name: 'Portfolio', href: '/#portfolio' },
+    { name: 'Blog', href: '/blog' },
     { name: 'FAQ', href: '/#faq' },
     { name: 'Contact Us', href: '/#contact-form' },
   ];

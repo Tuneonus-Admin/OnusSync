@@ -1,6 +1,7 @@
 import type { MetadataRoute } from 'next'
 import { absoluteUrl, siteConfig } from '@/shared/lib/site';
 import { servicePages } from '@/features/services/content/services';
+import { caseStudies } from '@/features/case-studies/content/caseStudies';
 export const dynamic = 'force-static';
  
 export default function sitemap(): MetadataRoute.Sitemap {
@@ -12,6 +13,12 @@ export default function sitemap(): MetadataRoute.Sitemap {
       url: absoluteUrl(`/services/${slug}`),
       changeFrequency: 'monthly' as const,
       priority: 0.8,
+    })),
+    { url: absoluteUrl('/case-studies'), changeFrequency: 'monthly', priority: 0.8 },
+    ...caseStudies.map(({ slug }) => ({
+      url: absoluteUrl(`/case-studies/${slug}`),
+      changeFrequency: 'monthly' as const,
+      priority: 0.6,
     })),
     { url: absoluteUrl('/apps'), changeFrequency: 'monthly', priority: 0.7 },
     { url: absoluteUrl('/apps/tunestack'), changeFrequency: 'monthly', priority: 0.5 },

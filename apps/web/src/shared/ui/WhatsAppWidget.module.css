@@ -22,7 +22,7 @@
   border: none;
   border-radius: var(--radius-full);
   background: var(--wa-green);
-  color: #ffffff;
+  color: var(--on-dark);
   cursor: pointer;
   box-shadow: 0 0 0 0.6rem rgba(37, 211, 102, 0.18), var(--shadow-lg);
   transition: transform var(--transition-fast), box-shadow var(--transition-fast);
@@ -59,8 +59,8 @@
   height: 1.35rem;
   padding: 0 0.3rem;
   border-radius: var(--radius-full);
-  background: #ef4444;
-  color: #ffffff;
+  background: var(--danger);
+  color: var(--on-dark);
   font-size: 0.75rem;
   font-weight: 700;
   line-height: 1.35rem;
@@ -98,7 +98,7 @@
   gap: 0.75rem;
   padding: 0.9rem 1rem;
   background: linear-gradient(135deg, var(--wa-green-dark) 0%, var(--wa-green) 100%);
-  color: #ffffff;
+  color: var(--on-dark);
 }
 
 .avatar {
@@ -143,7 +143,7 @@
   border: none;
   border-radius: var(--radius-full);
   background: transparent;
-  color: #ffffff;
+  color: var(--on-dark);
   cursor: pointer;
   transition: background var(--transition-fast);
 }
@@ -232,7 +232,7 @@
   border: none;
   border-radius: var(--radius-sm);
   background: var(--wa-green);
-  color: #ffffff;
+  color: var(--on-dark);
   font: inherit;
   font-weight: 600;
   cursor: pointer;

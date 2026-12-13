@@ -14,7 +14,7 @@ export default function AIAgents() {
           <path d="M12 7v0 M12 11v0 M12 15v0"/>
         </svg>
       ),
-      color: '#22d3ee', // Cyan
+      color: 'var(--accent-color)', // Cyan
     },
     {
       title: 'Autonomous Workflows',
@@ -26,7 +26,7 @@ export default function AIAgents() {
           <path d="M13 8l2-2 2 2M15 6v6M11 16l-2 2-2-2M9 18v-6"/>
         </svg>
       ),
-      color: '#8b5cf6', // Purple
+      color: 'var(--brand-violet)', // Purple
     },
     {
       title: 'Intelligent Data Analysts',
@@ -38,7 +38,7 @@ export default function AIAgents() {
           <line x1="6" y1="20" x2="6" y2="14"/>
         </svg>
       ),
-      color: '#10b981', // Emerald
+      color: 'var(--tone-emerald)', // Emerald
     },
     {
       title: 'Operational Assistants',
@@ -49,7 +49,7 @@ export default function AIAgents() {
           <polyline points="12 6 12 12 16 14"/>
         </svg>
       ),
-      color: '#f59e0b', // Amber
+      color: 'var(--tone-amber)', // Amber
     },
   ];
 

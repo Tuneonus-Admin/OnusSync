@@ -17,7 +17,7 @@ export default function Services() {
           <path d="M9 16s1 1 3 1 3-1 3-1"/>
         </svg>
       ),
-      color: '#8b5cf6',
+      color: 'var(--brand-violet)',
       href: '/services/ai-development',
     },
     {
@@ -30,7 +30,7 @@ export default function Services() {
           <line x1="12" y1="2" x2="12" y2="22"/>
         </svg>
       ),
-      color: '#06b6d4',
+      color: 'var(--tone-cyan)',
       href: '/services/web-development',
     },
     {
@@ -43,7 +43,7 @@ export default function Services() {
           <path d="M2 12l10 5 10-5"/>
         </svg>
       ),
-      color: '#10b981',
+      color: 'var(--tone-emerald)',
       href: '/services/saas-development',
     },
     {
@@ -55,7 +55,7 @@ export default function Services() {
           <line x1="12" y1="18" x2="12.01" y2="18" strokeWidth="2"/>
         </svg>
       ),
-      color: '#f59e0b',
+      color: 'var(--tone-amber)',
       href: '/services/mobile-development',
     },
     {
@@ -66,7 +66,7 @@ export default function Services() {
           <path d="M18 10h-1.26A8 8 0 1 0 9 20h9a5 5 0 0 0 0-10z"/>
         </svg>
       ),
-      color: '#3b82f6',
+      color: 'var(--tone-blue)',
       href: '/services/backend-api-development',
     },
     {
@@ -78,7 +78,7 @@ export default function Services() {
           <path d="M19.07 4.93l-1.41 1.41M4.93 4.93l1.41 1.41M12 2v2M12 20v2M4.93 19.07l1.41-1.41M19.07 19.07l-1.41-1.41M2 12h2M20 12h2"/>
         </svg>
       ),
-      color: '#ec4899',
+      color: 'var(--tone-pink)',
       href: '/services/ai-agent-development',
     },
   ];

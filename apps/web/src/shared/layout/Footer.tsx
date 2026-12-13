@@ -7,6 +7,7 @@ import styles from './Footer.module.css';
 import { canUseWebGL } from '@/shared/lib/webgl';
 import SocialLinks from '@/shared/ui/SocialLinks';
 import { serviceNav } from '@/features/services/content/serviceNav';
+import { siteConfig } from '@/shared/lib/site';
 
 const FooterWave = dynamic(() => import('@/shared/three/FooterWave'), { ssr: false });
 
@@ -71,7 +72,7 @@ export default function Footer() {
           <div className={styles.linksCol}>
             <h2 className={styles.columnTitle}>Connect</h2>
             <ul className={styles.linkList}>
-              <li><a href="mailto:support@tuneonus.com">Email Us</a></li>
+              <li><a href={`mailto:${siteConfig.email}`}>Email Us</a></li>
             </ul>
             <SocialLinks />
           </div>

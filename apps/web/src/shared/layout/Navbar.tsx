@@ -83,7 +83,7 @@ export default function Navbar() {
             >
               {mounted && (theme === 'dark' ? '☀️' : '🌙')}
             </button>
-            <Button variant="primary" onClick={openContact}>Discuss Your Project</Button>
+            <Button variant="primary" className={styles.navCta} onClick={openContact}>Discuss Your Project</Button>
           </div>
         </nav>
 
@@ -125,7 +125,7 @@ export default function Navbar() {
              >
                {mounted && (theme === 'dark' ? '☀️' : '🌙')}
              </button>
-             <Button variant="primary" onClick={openContact} style={{ flex: 1 }}>Discuss Project</Button>
+             <Button variant="primary" className={styles.navCta} onClick={openContact} style={{ flex: 1 }}>Discuss Project</Button>
           </li>
         </ul>
       </div>

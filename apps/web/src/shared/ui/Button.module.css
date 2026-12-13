@@ -35,12 +35,12 @@
 
 .secondary {
   background: var(--secondary-color);
-  color: #ffffff;
+  color: var(--on-dark);
   box-shadow: var(--shadow-sm);
 }
 
 .secondary:hover {
-  background: #1d4ed8;
+  background: var(--secondary-hover);
   transform: translateY(-1px);
   box-shadow: var(--shadow-md);
 }

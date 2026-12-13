@@ -5,7 +5,8 @@ import type { LeadInput } from './schema';
 
 export interface LeadStore {
   insert(lead: LeadInput, meta: { ip: string; userAgent: string }): Promise<number>;
-  setEmailStatus(id: number, kind: 'alert' | 'autoreply', error: string | null): Promise<void>;
+  // off = turned off in Settings > Email, so not sent.
+  setEmailStatus(id: number, kind: 'alert' | 'autoreply', error: string | null, off?: boolean): Promise<void>;
 }
 
 // Only a salted hash of the IP is stored, never the raw address.
@@ -23,8 +24,8 @@ export const neonLeadStore: LeadStore = {
     )) as { id: number }[];
     return rows[0]!.id;
   },
-  async setEmailStatus(id, kind, error) {
-    const status = error ? 'failed' : 'sent';
+  async setEmailStatus(id, kind, error, off) {
+    const status = error ? 'failed' : off ? 'off' : 'sent';
     const text = error ? error.slice(0, 500) : null;
     if (kind === 'alert') {
       await sql.query('UPDATE leads SET alert_status=$1, alert_error=$2 WHERE id=$3', [status, text, id]);

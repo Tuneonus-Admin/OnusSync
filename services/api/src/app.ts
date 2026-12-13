@@ -16,6 +16,12 @@ import { triggerSiteRebuild } from './blog/siteUpdate';
 import { createAdminCareersRouter, createPublicCareersRouter } from './careers/routes';
 import type { CareersStore } from './careers/store';
 import type { CareersMailer } from './careers/email';
+import { createAdminSettingsRouter } from './settings/routes';
+import type { EmailTemplateStore, TemplateSource } from './settings/emailTemplates';
+import type { CompanyStore } from './settings/company';
+import { createAdminInvoicesRouter } from './invoices/routes';
+import type { InvoiceStore } from './invoices/store';
+import type { InvoiceMailer } from './invoices/email';
 
 const allowedOrigins = ['https://tuneonus.com', 'https://www.tuneonus.com', 'http://localhost:3000'];
 
@@ -29,6 +35,9 @@ export function createApp(deps: {
   blog?: { store: BlogStore; rebuild?: Rebuild };
   // Careers: open roles and applications (public), role and application management (admin).
   careers?: { store: CareersStore; mailer: CareersMailer; rebuild?: Rebuild; applyLimitMax?: number };
+  // Admin only: email texts, business details, invoices.
+  settings?: { templates: EmailTemplateStore; source: TemplateSource; company: CompanyStore };
+  invoices?: { store: InvoiceStore; mailer: InvoiceMailer };
 }) {
   const app = express();
   if (config.trustProxy) app.set('trust proxy', config.trustProxy);
@@ -47,10 +56,13 @@ export function createApp(deps: {
     },
     // Lets the dashboard send its refresh cookie to /api/auth.
     credentials: true,
+    // Lets the dashboard read the invoice PDF file name.
+    exposedHeaders: ['Content-Disposition'],
   }));
   // Blog posts can be long, so the admin blog routes take bigger bodies than the rest of the API.
   app.use('/api/admin/blog', express.json({ limit: '1mb' }));
   app.use('/api/admin/careers', express.json({ limit: '200kb' }));
+  app.use('/api/admin/invoices', express.json({ limit: '200kb' }));
   app.use(express.json({ limit: '20kb' }));
 
   app.get('/health', (_req, res) => { res.status(200).json({ status: 'ok' }); });
@@ -74,6 +86,14 @@ export function createApp(deps: {
     if (deps.blog) app.use('/api/admin/blog', createAdminBlogRouter(deps.blog.store, deps.blog.rebuild ?? triggerSiteRebuild));
     if (deps.careers) {
       app.use('/api/admin/careers', createAdminCareersRouter(deps.careers.store, deps.careers.rebuild ?? triggerSiteRebuild));
+    }
+    if (deps.settings) {
+      app.use('/api/admin/settings', createAdminSettingsRouter(deps.settings));
+      if (deps.invoices) {
+        app.use('/api/admin/invoices', createAdminInvoicesRouter({
+          store: deps.invoices.store, mailer: deps.invoices.mailer, company: deps.settings.company, templates: deps.settings.source,
+        }));
+      }
     }
     app.use('/api/admin', createAdminRouter(deps.admin.leads));
   }

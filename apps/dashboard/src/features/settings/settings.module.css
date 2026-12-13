@@ -1,0 +1,41 @@
+/* Settings and invoices. Plain on purpose: tokens from globals.css only. */
+.stack { display: flex; flex-direction: column; gap: var(--spacing-sm); }
+.info { display: flex; flex-wrap: wrap; gap: var(--spacing-xs) var(--spacing-md); }
+.cardHead { display: flex; flex-wrap: wrap; align-items: center; gap: var(--spacing-xs); }
+.cardHead h2 { font-size: var(--font-size-md); margin-right: auto; }
+.grid2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--spacing-sm); }
+.grid3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--spacing-sm); }
+.toggle { display: inline-flex; align-items: center; gap: var(--spacing-xs); font-weight: 500; }
+.toggle input { width: 1.1rem; height: 1.1rem; accent-color: var(--secondary-color); }
+.placeholders { display: flex; flex-wrap: wrap; gap: var(--spacing-2xs); }
+.code {
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: var(--font-size-xs);
+  padding: var(--spacing-2xs) var(--spacing-xs); border-radius: var(--radius-sm); background: var(--hover-bg);
+}
+.mailPreview {
+  padding: var(--spacing-sm); border: 1px solid var(--border-color); border-radius: var(--radius-sm);
+  background: var(--background-color); white-space: pre-wrap; overflow-wrap: anywhere;
+}
+.mailPreview strong { display: block; margin-bottom: var(--spacing-xs); }
+.footer { display: flex; flex-wrap: wrap; gap: var(--spacing-xs); justify-content: flex-end; }
+
+/* Invoice items */
+.items { display: flex; flex-direction: column; gap: var(--spacing-xs); }
+.itemRow {
+  display: grid; grid-template-columns: minmax(0, 1fr) 6rem 9rem 9rem var(--control-height);
+  gap: var(--spacing-xs); align-items: start;
+}
+.itemHead { color: var(--text-muted); }
+.itemDesc { display: flex; flex-direction: column; gap: var(--spacing-2xs); }
+.amount { min-height: var(--control-height); display: flex; align-items: center; justify-content: flex-end; font-weight: 600; }
+.right { text-align: right; }
+.totals { display: flex; flex-direction: column; gap: var(--spacing-xs); }
+.totalRow { display: flex; justify-content: space-between; gap: var(--spacing-sm); }
+.grand { padding-top: var(--spacing-xs); border-top: 1px solid var(--border-color); font-size: var(--font-size-md); font-weight: 700; }
+.inline { display: flex; gap: var(--spacing-xs); }
+
+@media (max-width: 960px) {
+  .grid2, .grid3 { grid-template-columns: 1fr; }
+  .itemRow { grid-template-columns: 1fr 1fr; }
+  .itemHead { display: none; }
+}

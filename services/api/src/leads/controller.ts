@@ -1,6 +1,6 @@
 import type { Request, Response } from 'express';
 import type { LeadStore } from './store';
-import type { Mailer } from './email';
+import type { Mailer, SendResult } from './email';
 import { fieldErrors, leadSchema } from './schema';
 
 export function createLeadHandler(store: LeadStore, mailer: Mailer) {
@@ -23,10 +23,12 @@ export function createLeadHandler(store: LeadStore, mailer: Mailer) {
     }
 
     // Lead is safe in the database. Email problems are recorded on the lead, not shown to the visitor.
-    const record = async (kind: 'alert' | 'autoreply', task: Promise<void>) => {
-      const failure = await task.then(() => null, (e: unknown) => (e instanceof Error ? e.message : String(e)));
+    const record = async (kind: 'alert' | 'autoreply', task: Promise<SendResult>) => {
+      let off = false;
+      const failure = await task.then((r) => { off = r === 'off'; return null; },
+        (e: unknown) => (e instanceof Error ? e.message : String(e)));
       if (failure) console.error(`Lead ${id} ${kind} email failed:`, failure);
-      await store.setEmailStatus(id, kind, failure).catch((e) => console.error('Status update failed:', e));
+      await store.setEmailStatus(id, kind, failure, off).catch((e) => console.error('Status update failed:', e));
     };
     await Promise.all([record('alert', mailer.sendAlert(lead, id)), record('autoreply', mailer.sendAutoReply(lead))]);
 

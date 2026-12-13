@@ -21,6 +21,8 @@ export interface Lead {
   message: string;
   source: string | null;
   pagePath: string | null;
+  service: string | null;
+  foundUs: string | null;
   status: LeadStatus;
   assignedTo: string | null;
   nextFollowUpAt: string | null;

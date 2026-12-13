@@ -62,7 +62,7 @@
 .title {
   font-size: 1.35rem;
   margin-bottom: .75rem;
-  color: var(--text-primary);
+  color: var(--text-color);
 }
 .description {
   color: var(--text-muted);
@@ -76,7 +76,7 @@
 }
 .features li {
   margin-bottom: 0.75rem;
-  color: var(--text-primary);
+  color: var(--text-color);
   font-size: 0.875rem;
   display: flex;
   align-items: flex-start;

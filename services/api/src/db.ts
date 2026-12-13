@@ -35,6 +35,8 @@ export async function initDb(): Promise<void> {
         autoreply_error TEXT,
         created_at TIMESTAMPTZ NOT NULL DEFAULT now()
       )`);
+    await sql.query('ALTER TABLE leads ADD COLUMN IF NOT EXISTS service VARCHAR(60)');
+    await sql.query('ALTER TABLE leads ADD COLUMN IF NOT EXISTS found_us VARCHAR(60)');
     console.log('Database initialized: contacts and leads tables are ready.');
   } catch (error) {
     console.error('Database initialization failed:', error);

@@ -10,8 +10,8 @@ const EMPTY: LeadFilters = { page: 1, limit: 15, status: "", source: "", pagePat
 
 function toCsv(leads: Lead[]): string {
   const cell = (v: unknown) => `"${String(v ?? "").replace(/"/g, '""')}"`;
-  const head = ["Name", "Email", "Mobile", "Message", "Source", "Page", "Status", "Assigned to", "Date"];
-  const rows = leads.map((l) => [l.name, l.email, l.mobile, l.message, l.source, l.pagePath, statusLabel(l.status),
+  const head = ["Name", "Email", "Mobile", "Message", "Service", "Found us via", "Source", "Page", "Status", "Assigned to", "Date"];
+  const rows = leads.map((l) => [l.name, l.email, l.mobile, l.message, l.service, l.foundUs, l.source, l.pagePath, statusLabel(l.status),
     l.assignedTo, new Date(l.createdAt).toISOString()]);
   return [head, ...rows].map((r) => r.map(cell).join(",")).join("\n");
 }

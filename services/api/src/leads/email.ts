@@ -20,6 +20,7 @@ export function createResendMailer(templates: TemplateSource): Mailer {
   };
   const vars = (lead: LeadInput, id?: number) => ({
     id, name: lead.name, email: lead.email, phone: `${lead.countryCode} ${lead.phone}`, message: lead.message, page: lead.pagePath,
+    service: lead.service || '-', found_us: lead.foundUs || '-',
   });
 
   return {

@@ -3,8 +3,9 @@ import { ScrollReveal } from '@/shared/ui/ScrollReveal';
 import SocialLinks from '@/shared/ui/SocialLinks';
 import { siteConfig } from '@/shared/lib/site';
 import ContactForm from './ContactForm';
+import type { FormSource } from './contactOptions';
 
-export default function Contact() {
+export default function Contact({ source = 'home-form' }: { source?: FormSource }) {
   return (
     <section id="contact-form" className={`section ${styles.contactSection}`}>
       <div className="container">
@@ -36,7 +37,7 @@ export default function Contact() {
           </ScrollReveal>
           <ScrollReveal direction="left" className={styles.reveal}>
             <div className={styles.formContainer}>
-              <ContactForm idPrefix="inline" />
+              <ContactForm idPrefix="inline" source={source} />
             </div>
           </ScrollReveal>
         </div>

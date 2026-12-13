@@ -16,13 +16,25 @@ export function hashIp(ip: string): string {
 
 export const neonLeadStore: LeadStore = {
   async insert(lead, meta) {
-    const rows = (await sql.query(
-      `INSERT INTO leads (name, email, phone_country_code, phone, message, source, page_path, ip_hash, user_agent)
-       VALUES ($1,$2,$3,$4,$5,$6,$7,$8,$9) RETURNING id`,
-      [lead.name, lead.email, lead.countryCode, lead.phone, lead.message, lead.source ?? null,
-        lead.pagePath ?? null, hashIp(meta.ip), meta.userAgent.slice(0, 300)],
-    )) as { id: number }[];
-    return rows[0]!.id;
+    const base = [lead.name, lead.email, lead.countryCode, lead.phone, lead.message, lead.source ?? null,
+      lead.pagePath ?? null, hashIp(meta.ip), meta.userAgent.slice(0, 300)];
+    try {
+      const rows = (await sql.query(
+        `INSERT INTO leads (name, email, phone_country_code, phone, message, source, page_path, ip_hash, user_agent, service, found_us)
+         VALUES ($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11) RETURNING id`,
+        [...base, lead.service || null, lead.foundUs || null],
+      )) as { id: number }[];
+      return rows[0]!.id;
+    } catch (error) {
+      // 42703 = column missing (migration 005 not applied yet). Save the lead without the new fields.
+      if ((error as { code?: string }).code !== '42703') throw error;
+      const rows = (await sql.query(
+        `INSERT INTO leads (name, email, phone_country_code, phone, message, source, page_path, ip_hash, user_agent)
+         VALUES ($1,$2,$3,$4,$5,$6,$7,$8,$9) RETURNING id`,
+        base,
+      )) as { id: number }[];
+      return rows[0]!.id;
+    }
   },
   async setEmailStatus(id, kind, error, off) {
     const status = error ? 'failed' : off ? 'off' : 'sent';

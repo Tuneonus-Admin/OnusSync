@@ -1,7 +1,7 @@
 .contactSection {
   background:
     radial-gradient(circle at 0% 50%, color-mix(in srgb, var(--accent-color) 8%, transparent), transparent 38%),
-    var(--bg-alt);
+    var(--background-color);
 }
 .header {
   max-width: 760px;

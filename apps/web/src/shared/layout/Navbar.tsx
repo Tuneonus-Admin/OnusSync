@@ -53,7 +53,7 @@ export default function Navbar() {
     { name: 'Portfolio', href: '/#portfolio' },
     { name: 'Blog', href: '/blog' },
     { name: 'FAQ', href: '/#faq' },
-    { name: 'Contact Us', href: '/#contact-form' },
+    { name: 'Contact Us', href: '/contact-us' },
   ];
 
   return (

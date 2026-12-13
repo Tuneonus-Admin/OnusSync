@@ -15,16 +15,16 @@ export const TEMPLATE_DEFAULTS: Record<TemplateKey, TemplateMeta> = {
   lead_autoreply: {
     label: 'Contact form: auto-reply',
     description: 'Sent to the visitor right after they submit the contact form.',
-    placeholders: ['name', 'email', 'phone', 'message', 'page'],
+    placeholders: ['name', 'email', 'phone', 'service', 'message', 'page'],
     subject: 'We got your message - TuneOnus',
     body: 'Hi {{name}},\n\nThanks for contacting TuneOnus. We received your message and will reply within one business day.\n\nIf it is urgent, just reply to this email.\n\n- Team TuneOnus',
   },
   lead_alert: {
     label: 'Contact form: team alert',
     description: 'Sent to the team inbox for every new lead. Reply goes to the visitor.',
-    placeholders: ['id', 'name', 'email', 'phone', 'message', 'page'],
+    placeholders: ['id', 'name', 'email', 'phone', 'service', 'found_us', 'message', 'page'],
     subject: 'New lead #{{id}}: {{name}}',
-    body: 'New website lead #{{id}}\n\nName: {{name}}\nEmail: {{email}}\nPhone: {{phone}}\nPage: {{page}}\n\n{{message}}',
+    body: 'New website lead #{{id}}\n\nName: {{name}}\nEmail: {{email}}\nPhone: {{phone}}\nService: {{service}}\nFound us: {{found_us}}\nPage: {{page}}\n\n{{message}}',
   },
   careers_alert: {
     label: 'Careers: team alert',

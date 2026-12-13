@@ -3,6 +3,8 @@ export interface ContactValues {
   email: string;
   countryCode: string;
   phone: string;
+  service: string;
+  foundUs: string; // optional
   message: string;
   website: string; // honeypot, must stay empty
 }
@@ -14,6 +16,8 @@ export const emptyValues: ContactValues = {
   email: '',
   countryCode: '+91',
   phone: '',
+  service: '',
+  foundUs: '',
   message: '',
   website: '',
 };
@@ -28,6 +32,7 @@ export function validate(v: ContactValues): ContactErrors {
   const digits = v.phone.replace(/[\s()-]/g, '');
   if (!digits) errors.phone = 'Phone number is required.';
   else if (!/^\d{6,14}$/.test(digits)) errors.phone = 'Please enter a valid phone number.';
+  if (!v.service) errors.service = 'Please choose a service.';
   if (v.message.trim().length < 10) errors.message = 'Please tell us a little more (at least 10 characters).';
   return errors;
 }

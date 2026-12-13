@@ -68,3 +68,14 @@ test('rate limit blocks the 6th request in the window', async () => {
   assert.equal((await t.post(valid)).status, 429);
   t.close();
 });
+
+test('service and how-found are saved when sent', async () => {
+  const t = setup();
+  const res = await t.post({ ...valid, service: 'Web Development', foundUs: 'Google search', source: 'contact-page' });
+  assert.equal(res.status, 201);
+  const lead = t.saved[0] as { service?: string; foundUs?: string; source?: string };
+  assert.equal(lead.service, 'Web Development');
+  assert.equal(lead.foundUs, 'Google search');
+  assert.equal(lead.source, 'contact-page');
+  t.close();
+});

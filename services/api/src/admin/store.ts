@@ -15,7 +15,7 @@ export interface HistoryPatch { note?: string | null; assignedTo?: string | null
 
 type LeadRow = {
   id: number; name: string; email: string; phone_country_code: string; phone: string; message: string;
-  source: string | null; page_path: string | null; status: number; assigned_to: string | null;
+  source: string | null; page_path: string | null; service: string | null; found_us: string | null; status: number; assigned_to: string | null;
   next_follow_up_at: string | null; alert_status: string; autoreply_status: string; created_at: string;
 };
 type HistoryRow = {
@@ -23,12 +23,14 @@ type HistoryRow = {
   note: string | null; follow_up_at: string | null; changed_at: string;
 };
 
-const leadCols = `id, name, email, phone_country_code, phone, message, source, page_path, status, assigned_to,
+// service and found_us read through to_jsonb so the list still works before migration 005.
+const leadCols = `id, name, email, phone_country_code, phone, message, source, page_path,
+  to_jsonb(leads) ->> 'service' AS service, to_jsonb(leads) ->> 'found_us' AS found_us, status, assigned_to,
   next_follow_up_at, alert_status, autoreply_status, created_at`;
 
 const toLead = (r: LeadRow) => ({
   id: r.id, name: r.name, email: r.email, countryCode: r.phone_country_code, phone: r.phone,
-  mobile: `${r.phone_country_code} ${r.phone}`, message: r.message, source: r.source, pagePath: r.page_path,
+  mobile: `${r.phone_country_code} ${r.phone}`, message: r.message, source: r.source, pagePath: r.page_path, service: r.service, foundUs: r.found_us,
   status: r.status, assignedTo: r.assigned_to, nextFollowUpAt: r.next_follow_up_at,
   alertStatus: r.alert_status, autoreplyStatus: r.autoreply_status, createdAt: r.created_at,
 });

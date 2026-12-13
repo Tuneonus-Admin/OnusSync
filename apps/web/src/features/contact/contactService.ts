@@ -9,7 +9,7 @@ export class ContactError extends Error {
   }
 }
 
-export async function submitLead(values: ContactValues, pagePath: string, source: FormSource): Promise<void> {
+export async function submitLead(values: ContactValues, pagePath: string, source: FormSource, turnstileToken = ''): Promise<void> {
   const apiUrl = process.env.NEXT_PUBLIC_API_URL;
   if (!apiUrl) throw new ContactError('Online form delivery is not configured yet.');
 
@@ -18,7 +18,7 @@ export async function submitLead(values: ContactValues, pagePath: string, source
     response = await fetch(`${apiUrl}/api/leads`, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ ...values, foundUs: values.foundUs || undefined, source, pagePath }),
+      body: JSON.stringify({ ...values, foundUs: values.foundUs || undefined, source, pagePath, turnstileToken }),
     });
   } catch {
     throw new ContactError('Could not reach the server. Please check your connection and try again.');

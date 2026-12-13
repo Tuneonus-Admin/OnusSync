@@ -1,6 +1,7 @@
 import { Router, type NextFunction, type Request, type Response } from 'express';
 import { rateLimit } from 'express-rate-limit';
 import { config } from '../config';
+import { requireTurnstile } from '../turnstile';
 import { currentAdmin, requireAuth } from '../auth/middleware';
 import { markdownToHtml, plainText, slugify } from '../blog/markdown';
 import type { Rebuild } from '../blog/routes';
@@ -58,7 +59,7 @@ export function createPublicCareersRouter(store: CareersStore, mailer: CareersMa
     },
   });
 
-  router.post('/applications', applyLimiter, ah(async (req, res) => {
+  router.post('/applications', applyLimiter, requireTurnstile(), ah(async (req, res) => {
     const parsed = applicationSchema.safeParse(req.body);
     if (!parsed.success) {
       return res.status(400).json({ error: 'Please check the highlighted fields.', fields: fieldErrors(parsed.error) });

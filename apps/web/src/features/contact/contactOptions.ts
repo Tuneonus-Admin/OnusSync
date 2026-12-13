@@ -13,4 +13,4 @@ export const foundUsOptions: string[] = [
 ];
 
 // Where the form was sent from, saved as the lead's source.
-export type FormSource = 'contact-page' | 'contact-modal' | 'home-form' | 'service-page';
+export type FormSource = 'contact-page' | 'contact-modal' | 'home-form' | 'service-page' | 'industry-page';

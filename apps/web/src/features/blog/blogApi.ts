@@ -49,3 +49,6 @@ export async function getPost(slug: string): Promise<BlogPost | null> {
 
 export const formatPostDate = (iso: string) =>
   new Date(iso).toLocaleDateString('en-IN', { day: '2-digit', month: 'short', year: 'numeric', timeZone: 'Asia/Kolkata' });
+
+export const categorySlug = (category: string) =>
+  category.toLowerCase().normalize('NFKD').replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '') || 'general';

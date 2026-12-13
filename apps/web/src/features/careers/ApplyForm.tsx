@@ -3,6 +3,7 @@
 import { useState, type ChangeEvent, type FormEvent } from 'react';
 import Link from 'next/link';
 import { ApplyError, submitApplication, type ApplicationValues } from './careersApi';
+import Turnstile, { turnstileEnabled } from '@/shared/ui/Turnstile';
 import styles from './Careers.module.css';
 
 const EMPTY: ApplicationValues = {
@@ -34,6 +35,8 @@ export default function ApplyForm({ roleSlug, roleTitle }: { roleSlug: string; r
   const [error, setError] = useState('');
   const [sending, setSending] = useState(false);
   const [sent, setSent] = useState(false);
+  const [token, setToken] = useState('');
+  const [captchaKey, setCaptchaKey] = useState(0);
 
   const onChange = (e: ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
     const { name, value } = e.target;
@@ -44,9 +47,10 @@ export default function ApplyForm({ roleSlug, roleTitle }: { roleSlug: string; r
   async function onSubmit(e: FormEvent) {
     e.preventDefault();
     setError('');
+    if (turnstileEnabled && !token) { setError('Please complete the security check.'); return; }
     setSending(true);
     try {
-      await submitApplication(roleSlug, values);
+      await submitApplication(roleSlug, values, token);
       setSent(true);
       setValues(EMPTY);
       setFields({});
@@ -56,6 +60,8 @@ export default function ApplyForm({ roleSlug, roleTitle }: { roleSlug: string; r
       setFields(apiErr.fields);
     } finally {
       setSending(false);
+      setToken('');
+      setCaptchaKey((k) => k + 1);
     }
   }
 
@@ -95,6 +101,7 @@ export default function ApplyForm({ roleSlug, roleTitle }: { roleSlug: string; r
         <input className={styles.honeypot} name="website" tabIndex={-1} autoComplete="off" aria-hidden="true"
           value={values.website} onChange={onChange} />
       </div>
+      <Turnstile onToken={setToken} resetKey={captchaKey} className={styles.captcha} />
       {error && <p className={styles.formError} role="alert">{error}</p>}
       <button type="submit" className={`${styles.solidButton} ${styles.submit}`} disabled={sending}>
         {sending ? 'Sending...' : 'Submit application'}

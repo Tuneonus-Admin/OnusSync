@@ -1,14 +1,11 @@
-'use client';
-
-import { useState } from 'react';
 import Link from 'next/link';
 import type { BlogPostSummary } from './blogApi';
+import { categorySlug } from './blogApi';
 import { FeaturedPost, PostRow, RecentPosts } from './BlogParts';
 import styles from './Blog.module.css';
 
-export default function BlogIndex({ posts }: { posts: BlogPostSummary[] }) {
-  const [category, setCategory] = useState<string | null>(null);
-
+/** Blog list with a category sidebar. With `category`, shows only that category's posts. */
+export default function BlogIndex({ posts, category }: { posts: BlogPostSummary[]; category?: string }) {
   if (!posts.length) {
     return (
       <div className={styles.empty}>
@@ -34,26 +31,26 @@ export default function BlogIndex({ posts }: { posts: BlogPostSummary[] }) {
     <>
       {!category && featured && <FeaturedPost post={featured} />}
       <div className={styles.layout}>
-        <section aria-label="Articles" className={styles.list} aria-live="polite">
+        <section aria-label="Articles" className={styles.list}>
           {category && <h2 className={styles.listTitle}>{category}</h2>}
           {shown.map((p) => <PostRow key={p.slug} post={p} />)}
           {!shown.length && <p className={styles.muted}>No more articles yet.</p>}
         </section>
         <aside className={styles.sidebar}>
           {categories.length > 0 && (
-            <section className={styles.sideBox} aria-labelledby="blog-categories">
+            <nav className={styles.sideBox} aria-labelledby="blog-categories">
               <h2 id="blog-categories" className={styles.sideTitle}>Categories</h2>
-              <div className={styles.chips} role="group" aria-label="Filter by category">
-                <button type="button" className={styles.chip} aria-pressed={category === null} onClick={() => setCategory(null)}>
+              <div className={styles.chips}>
+                <Link href="/blog" className={styles.chip} aria-current={!category ? 'page' : undefined}>
                   All <span className={styles.count}>{posts.length}</span>
-                </button>
+                </Link>
                 {categories.map((c) => (
-                  <button key={c} type="button" className={styles.chip} aria-pressed={category === c} onClick={() => setCategory(c)}>
+                  <Link key={c} href={`/blog/category/${categorySlug(c)}`} className={styles.chip} aria-current={category === c ? 'page' : undefined}>
                     {c} <span className={styles.count}>{counts[c]}</span>
-                  </button>
+                  </Link>
                 ))}
               </div>
-            </section>
+            </nav>
           )}
           <RecentPosts posts={posts.slice(0, 5)} />
         </aside>

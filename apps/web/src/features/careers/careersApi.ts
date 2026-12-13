@@ -69,14 +69,14 @@ export class ApplyError extends Error {
   }
 }
 
-export async function submitApplication(roleSlug: string, values: ApplicationValues): Promise<void> {
+export async function submitApplication(roleSlug: string, values: ApplicationValues, turnstileToken = ''): Promise<void> {
   if (!apiUrl) throw new ApplyError('Online applications are not set up yet. Please email us instead.');
   let res: Response;
   try {
     res = await fetch(`${apiUrl}/api/careers/applications`, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ ...values, roleSlug }),
+      body: JSON.stringify({ ...values, roleSlug, turnstileToken }),
     });
   } catch {
     throw new ApplyError('Could not reach the server. Please check your connection and try again.');

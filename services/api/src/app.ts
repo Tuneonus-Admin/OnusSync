@@ -104,8 +104,10 @@ export function createApp(deps: {
   }
 
   // Bad JSON and other errors: never leak internals.
-  app.use((err: unknown, _req: express.Request, res: express.Response, _next: express.NextFunction) => {
+  app.use((err: unknown, req: express.Request, res: express.Response, _next: express.NextFunction) => {
     const status = (err as { status?: number })?.status === 400 ? 400 : 500;
+    // Log the real cause for Render logs (no body or headers, so no secrets).
+    console.error(`API error ${status} on ${req.method} ${req.path}:`, err instanceof Error ? (err.stack || err.message) : err);
     res.status(status).json({ error: status === 400 ? 'Invalid request body.' : 'Something went wrong.' });
   });
 

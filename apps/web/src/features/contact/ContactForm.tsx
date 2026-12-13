@@ -6,13 +6,14 @@ import { Button } from '@/shared/ui/Button';
 import { siteConfig } from '@/shared/lib/site';
 import { countryCodes } from './countryCodes';
 import { useContactForm } from './useContactForm';
+import Turnstile from '@/shared/ui/Turnstile';
 import { foundUsOptions, serviceOptions, type FormSource } from './contactOptions';
 
 // One form, used both inline on the page and inside the modal.
 export default function ContactForm({ idPrefix = 'contact', source }: { idPrefix?: string; source: FormSource }) {
   const uid = useId();
   const id = (field: string) => `${idPrefix}-${uid}-${field}`;
-  const { values, errors, status, formError, setField, submit, reset } = useContactForm(source);
+  const { values, errors, status, formError, setField, submit, reset, setToken, captchaKey } = useContactForm(source);
   const busy = status === 'submitting';
 
   if (status === 'success') {
@@ -124,6 +125,8 @@ export default function ContactForm({ idPrefix = 'contact', source }: { idPrefix
           value={values.message} onChange={(e) => setField('message', e.target.value)} />
         {err('message')}
       </div>
+
+      <Turnstile onToken={setToken} resetKey={captchaKey} className={styles.captcha} />
 
       <Button type="submit" variant="primary" size="lg" className={styles.submit} disabled={busy}>
         {busy ? 'Sending...' : 'Send Message'}

@@ -46,3 +46,5 @@
 .success { text-align: center; padding: var(--spacing-md) 0; }
 .success h3 { color: var(--accent-color); margin-bottom: var(--spacing-xs); font-size: var(--font-size-lg); }
 .success p { color: var(--text-muted); margin-bottom: var(--spacing-md); }
+
+.captcha { margin-block: var(--spacing-sm); min-height: 65px; }

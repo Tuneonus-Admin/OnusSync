@@ -50,6 +50,7 @@ export default function Footer() {
             <ul className={styles.linkList}>
               <li><Link href="/about">About</Link></li>
               <li><Link href="/services">Services</Link></li>
+              <li><Link href="/industries">Industries</Link></li>
               <li><Link href="/apps">Apps</Link></li>
               <li><Link href="/case-studies">Case Studies</Link></li>
               <li><Link href="/blog">Blog</Link></li>

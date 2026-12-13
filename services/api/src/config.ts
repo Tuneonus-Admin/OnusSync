@@ -30,4 +30,6 @@ export const config = {
   dashboardTimeZone: process.env.DASHBOARD_TZ || 'Asia/Kolkata',
   // Vercel Deploy Hook for the www.tuneonus.com project. Called when a published blog post changes.
   webDeployHookUrl: process.env.WEB_DEPLOY_HOOK_URL ?? '',
+  // Cloudflare Turnstile secret for the lead and careers forms. Empty = check skipped.
+  turnstileSecret: process.env.TURNSTILE_SECRET_KEY ?? '',
 };

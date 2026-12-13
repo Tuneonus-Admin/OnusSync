@@ -88,8 +88,8 @@
   transition: background-color var(--transition-fast), color var(--transition-fast), border-color var(--transition-fast);
 }
 .chip:hover { border-color: var(--secondary-color); color: var(--text-color); }
-.chip[aria-pressed='true'] { background: var(--secondary-color); border-color: var(--secondary-color); color: var(--text-color); }
-:root[data-theme='light'] .chip[aria-pressed='true'] { color: var(--background-color); }
+.chip[aria-current='page'] { background: var(--secondary-color); border-color: var(--secondary-color); color: var(--text-color); }
+:root[data-theme='light'] .chip[aria-current='page'] { color: var(--background-color); }
 .chip:focus-visible { outline: 2px solid var(--accent-color); outline-offset: 3px; }
 .count { color: inherit; opacity: 0.75; font-size: calc(var(--font-size-sm) * 0.9); }
 

@@ -182,3 +182,5 @@ textarea.input { resize: vertical; min-height: calc(var(--spacing-xl) * 0.9); }
   border-radius: var(--radius-full); background: color-mix(in srgb, var(--secondary-color) 20%, transparent);
   color: var(--secondary-color); font-size: var(--font-size-lg); font-weight: 700;
 }
+
+.captcha { margin-top: var(--spacing-md); min-height: 65px; }

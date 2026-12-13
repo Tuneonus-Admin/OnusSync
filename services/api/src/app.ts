@@ -4,6 +4,7 @@ import { rateLimit } from 'express-rate-limit';
 import { config } from './config';
 import { getHome, submitContact } from './controllers/apiController';
 import { createLeadHandler } from './leads/controller';
+import { requireTurnstile } from './turnstile';
 import type { LeadStore } from './leads/store';
 import type { Mailer } from './leads/email';
 import { createAuthRouter } from './auth/routes';
@@ -79,7 +80,7 @@ export function createApp(deps: {
 
   app.get('/api/home', getHome);
   app.post('/api/contact', submitContact);
-  app.post('/api/leads', leadLimiter, createLeadHandler(deps.store, deps.mailer));
+  app.post('/api/leads', leadLimiter, requireTurnstile(), createLeadHandler(deps.store, deps.mailer));
 
   if (deps.admin) {
     app.use('/api/auth', createAuthRouter(deps.admin.users, deps.admin.loginLimitMax));

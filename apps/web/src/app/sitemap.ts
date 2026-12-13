@@ -3,7 +3,8 @@ import { absoluteUrl, siteConfig } from '@/shared/lib/site';
 import { servicePages } from '@/features/services/content/services';
 import { cityServicePairs } from '@/features/services/content/cities';
 import { caseStudies } from '@/features/case-studies/content/caseStudies';
-import { getPosts } from '@/features/blog/blogApi';
+import { categorySlug, getPosts } from '@/features/blog/blogApi';
+import { industryPages } from '@/features/industries/content';
 import { getRoles } from '@/features/careers/careersApi';
 export const dynamic = 'force-static';
  
@@ -24,6 +25,12 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       url: absoluteUrl(`/services/${slug}/${city}`),
       changeFrequency: 'monthly' as const,
       priority: 0.6,
+    })),
+    { url: absoluteUrl('/industries'), changeFrequency: 'monthly', priority: 0.8 },
+    ...industryPages.map(({ slug }) => ({
+      url: absoluteUrl(`/industries/${slug}`),
+      changeFrequency: 'monthly' as const,
+      priority: 0.7,
     })),
     { url: absoluteUrl('/case-studies'), changeFrequency: 'monthly', priority: 0.8 },
     ...caseStudies.map(({ slug }) => ({
@@ -46,6 +53,11 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   ];
   const blog: MetadataRoute.Sitemap = [
     { url: absoluteUrl('/blog'), changeFrequency: 'weekly', priority: 0.7, lastModified: posts[0] ? new Date(posts[0].updatedAt) : lastModified },
+    ...[...new Set(posts.map((p) => p.category).filter((c): c is string => !!c))].map((c) => ({
+      url: absoluteUrl(`/blog/category/${categorySlug(c)}`),
+      changeFrequency: 'weekly' as const,
+      priority: 0.5,
+    })),
     ...posts.map((post) => ({
       url: absoluteUrl(`/blog/${post.slug}`),
       changeFrequency: 'monthly' as const,

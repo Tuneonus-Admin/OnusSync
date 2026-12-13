@@ -6,12 +6,13 @@ import { Button } from '@/shared/ui/Button';
 import { siteConfig } from '@/shared/lib/site';
 import { countryCodes } from './countryCodes';
 import { useContactForm } from './useContactForm';
+import { foundUsOptions, serviceOptions, type FormSource } from './contactOptions';
 
 // One form, used both inline on the page and inside the modal.
-export default function ContactForm({ idPrefix = 'contact' }: { idPrefix?: string }) {
+export default function ContactForm({ idPrefix = 'contact', source }: { idPrefix?: string; source: FormSource }) {
   const uid = useId();
   const id = (field: string) => `${idPrefix}-${uid}-${field}`;
-  const { values, errors, status, formError, setField, submit, reset } = useContactForm();
+  const { values, errors, status, formError, setField, submit, reset } = useContactForm(source);
   const busy = status === 'submitting';
 
   if (status === 'success') {
@@ -24,7 +25,7 @@ export default function ContactForm({ idPrefix = 'contact' }: { idPrefix?: strin
     );
   }
 
-  const field = (name: 'name' | 'email' | 'phone' | 'message') => ({
+  const field = (name: 'name' | 'email' | 'phone' | 'service' | 'foundUs' | 'message') => ({
     id: id(name),
     className: `${styles.input} ${errors[name] ? styles.invalid : ''}`,
     'aria-invalid': errors[name] ? true : undefined,
@@ -95,6 +96,25 @@ export default function ContactForm({ idPrefix = 'contact' }: { idPrefix?: strin
             value={values.phone} onChange={(e) => setField('phone', e.target.value)} />
         </div>
         {err('phone')}
+      </div>
+
+      <div className={styles.twoCol}>
+        <div className={styles.group}>
+          <label htmlFor={id('service')}>Service you need</label>
+          <select {...field('service')} value={values.service} onChange={(e) => setField('service', e.target.value)}>
+            <option value="" disabled>Choose a service</option>
+            {serviceOptions.map((o) => <option key={o} value={o}>{o}</option>)}
+          </select>
+          {err('service')}
+        </div>
+
+        <div className={styles.group}>
+          <label htmlFor={id('foundUs')}>How did you find us? <span className={styles.required}>(optional)</span></label>
+          <select {...field('foundUs')} value={values.foundUs} onChange={(e) => setField('foundUs', e.target.value)}>
+            <option value="">Choose one</option>
+            {foundUsOptions.map((o) => <option key={o} value={o}>{o}</option>)}
+          </select>
+        </div>
       </div>
 
       <div className={styles.group}>

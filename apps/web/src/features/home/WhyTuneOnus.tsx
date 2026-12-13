@@ -3,14 +3,17 @@ import styles from './WhyTuneOnus.module.css';
 import { ScrollReveal } from '@/shared/ui/ScrollReveal';
 import SocialLinks from '@/shared/ui/SocialLinks';
 
+/** Also shown on /about. */
+export const engineeringPrinciples = [
+  { title: 'Focused Delivery', text: 'We organize delivery around agreed product goals, scope, and technical constraints.' },
+  { title: 'Product Thinking', text: 'We focus on business metrics, user experience, and market fit, not just lines of code.' },
+  { title: 'Security-Aware Engineering', text: 'We consider authentication, permissions, data handling, and operational risks during implementation.' },
+  { title: 'Maintainable Systems', text: 'We design software with clear boundaries, practical documentation, and future change in mind.' },
+  { title: 'Clear User Experience', text: 'We aim for interfaces that make important tasks understandable and straightforward.' }
+];
+
 export default function WhyTuneOnus() {
-  const reasons = [
-    { title: 'Focused Delivery', text: 'We organize delivery around agreed product goals, scope, and technical constraints.' },
-    { title: 'Product Thinking', text: 'We focus on business metrics, user experience, and market fit, not just lines of code.' },
-    { title: 'Security-Aware Engineering', text: 'We consider authentication, permissions, data handling, and operational risks during implementation.' },
-    { title: 'Maintainable Systems', text: 'We design software with clear boundaries, practical documentation, and future change in mind.' },
-    { title: 'Clear User Experience', text: 'We aim for interfaces that make important tasks understandable and straightforward.' }
-  ];
+  const reasons = engineeringPrinciples;
 
   return (
     <section id="about" className={`section ${styles.whySection}`}>

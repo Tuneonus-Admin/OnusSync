@@ -3,6 +3,17 @@
   --primary-color: #0B1220;
   --secondary-color: #2563EB;
   --accent-color: #22D3EE;
+  --brand-violet: #8B5CF6; /* violet from the logo mark */
+  --brand-violet-light: #A78BFA;
+  --surface-dark: #0A081C; /* navbar glass, dark in both themes */
+  --on-dark: #FFFFFF; /* text on always-dark surfaces */
+  --secondary-hover: #1D4ED8;
+  /* Icon tones for service and agent cards */
+  --tone-cyan: #06B6D4;
+  --tone-emerald: #10B981;
+  --tone-amber: #F59E0B;
+  --tone-blue: #3B82F6;
+  --tone-pink: #EC4899;
   
   /* Theme Colors (Default: Dark) */
   --background-color: #020617; /* Very dark slate, almost black */
@@ -13,7 +24,7 @@
   --hover-bg: #1e293b;
 
   /* Gradients */
-  --gradient-soft: linear-gradient(135deg, rgba(37, 99, 235, 0.1) 0%, rgba(34, 211, 238, 0.1) 100%);
+  --gradient-soft: linear-gradient(135deg, color-mix(in srgb, var(--secondary-color) 10%, transparent) 0%, color-mix(in srgb, var(--accent-color) 10%, transparent) 100%);
   --gradient-accent: linear-gradient(135deg, var(--secondary-color) 0%, var(--accent-color) 100%);
   --gradient-dark: linear-gradient(135deg, #0B1220 0%, #1e293b 100%);
   
@@ -37,7 +48,7 @@
   --shadow-sm: 0 1px 2px 0 rgba(0, 0, 0, 0.5);
   --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.6), 0 2px 4px -1px rgba(0, 0, 0, 0.5);
   --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.8), 0 4px 6px -2px rgba(0, 0, 0, 0.6);
-  --shadow-glow: 0 0 15px rgba(34, 211, 238, 0.5);
+  --shadow-glow: 0 0 15px color-mix(in srgb, var(--accent-color) 50%, transparent);
   
   /* Glassmorphism */
   --glass-bg: rgba(15, 23, 42, 0.7);
@@ -64,7 +75,7 @@
   --card-bg: #ffffff;
   --border-color: #e5e7eb;
   --hover-bg: #f3f4f6;
-  --gradient-soft: linear-gradient(135deg, rgba(37, 99, 235, 0.05) 0%, rgba(34, 211, 238, 0.05) 100%);
+  --gradient-soft: linear-gradient(135deg, color-mix(in srgb, var(--secondary-color) 5%, transparent) 0%, color-mix(in srgb, var(--accent-color) 5%, transparent) 100%);
   --shadow-sm: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
   --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
   --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);

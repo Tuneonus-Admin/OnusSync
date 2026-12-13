@@ -24,7 +24,8 @@
 .invalid { border-color: var(--danger); }
 .phoneRow { display: grid; grid-template-columns: 1fr 2fr; gap: var(--spacing-xs); }
 .codeSelect { cursor: pointer; }
-.codeSelect option { background: var(--card-bg); color: var(--text-color); }
+.form select { cursor: pointer; }
+.form select option { background: var(--card-bg); color: var(--text-color); }
 .fieldError { color: var(--danger); font-size: var(--font-size-sm); }
 .errorMessage {
   color: var(--danger);

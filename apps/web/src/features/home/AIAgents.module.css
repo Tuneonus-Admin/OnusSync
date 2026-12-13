@@ -1,7 +1,7 @@
 .section {
   position: relative;
   overflow: hidden;
-  background: radial-gradient(ellipse at center, rgba(34, 211, 238, 0.03) 0%, transparent 70%);
+  background: radial-gradient(ellipse at center, color-mix(in srgb, var(--accent-color) 3%, transparent) 0%, transparent 70%);
 }
 
 .grid {
@@ -29,7 +29,7 @@
 .card:hover {
   border-color: var(--accent-color);
   transform: translateY(-4px);
-  box-shadow: 0 10px 30px -10px rgba(34, 211, 238, 0.15);
+  box-shadow: 0 10px 30px -10px color-mix(in srgb, var(--accent-color) 15%, transparent);
 }
 
 .iconWrapper {
@@ -47,7 +47,7 @@
 
 .card:hover .iconWrapper {
   background: var(--icon-color, var(--accent-color));
-  color: #fff;
+  color: var(--on-dark);
 }
 
 .cardTitle {
@@ -69,7 +69,7 @@
   letter-spacing: 0.05em;
   font-weight: 700;
   color: var(--accent-color);
-  background: rgba(34, 211, 238, 0.1);
+  background: color-mix(in srgb, var(--accent-color) 10%, transparent);
   padding: 0.25rem 0.75rem;
   border-radius: var(--radius-full);
   margin-bottom: 1rem;

@@ -64,6 +64,8 @@ export default function LeadDrawer({ lead, onClose }: { lead: Lead; onClose: () 
           </section>
 
           <dl className={styles.meta}>
+            <div><dt>Service</dt><dd>{lead.service || "-"}</dd></div>
+            <div><dt>Found us via</dt><dd>{lead.foundUs || "-"}</dd></div>
             <div><dt>Source</dt><dd>{lead.source || "-"}</dd></div>
             <div><dt>Page</dt><dd>{lead.pagePath || "/"}</dd></div>
             <div><dt>Received</dt><dd>{formatDateTime(lead.createdAt)}</dd></div>

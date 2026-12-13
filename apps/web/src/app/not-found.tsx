@@ -1,6 +1,6 @@
 import React from 'react';
 import Link from 'next/link';
-import { Button } from '@/shared/ui/Button';
+import { buttonClassName } from '@/shared/ui/Button';
 import Navbar from '@/shared/layout/Navbar';
 import Footer from '@/shared/layout/Footer';
 
@@ -32,8 +32,8 @@ export default function NotFound() {
             The page you are looking for doesn&apos;t exist, has been moved, or is temporarily unavailable. Let&apos;s get you back on track.
           </p>
           <div className="animate-fade-in">
-            <Link href="/">
-              <Button variant="primary" size="lg">Return to Homepage</Button>
+            <Link href="/" className={buttonClassName('primary', 'lg')}>
+              Return to Homepage
             </Link>
           </div>
         </div>

@@ -1,4 +1,5 @@
 import type { ContactValues } from './validation';
+import type { FormSource } from './contactOptions';
 
 export class ContactError extends Error {
   fields: Record<string, string>;
@@ -8,7 +9,7 @@ export class ContactError extends Error {
   }
 }
 
-export async function submitLead(values: ContactValues, pagePath: string): Promise<void> {
+export async function submitLead(values: ContactValues, pagePath: string, source: FormSource): Promise<void> {
   const apiUrl = process.env.NEXT_PUBLIC_API_URL;
   if (!apiUrl) throw new ContactError('Online form delivery is not configured yet.');
 
@@ -17,7 +18,7 @@ export async function submitLead(values: ContactValues, pagePath: string): Promi
     response = await fetch(`${apiUrl}/api/leads`, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ ...values, source: 'website', pagePath }),
+      body: JSON.stringify({ ...values, foundUs: values.foundUs || undefined, source, pagePath }),
     });
   } catch {
     throw new ContactError('Could not reach the server. Please check your connection and try again.');

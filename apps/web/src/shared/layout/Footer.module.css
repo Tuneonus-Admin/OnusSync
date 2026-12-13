@@ -76,7 +76,7 @@
   letter-spacing: -0.04em;
 }
 
-.logoText span { color: #8b5cf6; }
+.logoText span { color: var(--brand-violet); }
 
 .description {
   color: var(--text-muted);

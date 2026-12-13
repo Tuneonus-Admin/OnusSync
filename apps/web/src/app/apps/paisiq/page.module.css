@@ -4,7 +4,7 @@
 .badge span { width: 7px; height: 7px; border-radius: 50%; background: var(--accent-color); flex-shrink: 0; }
 .title { font-size: clamp(2.75rem, 6vw, 5.25rem); letter-spacing: -0.05em; }
 .title span { display: block; margin-top: 0.75rem; font-size: 0.52em; letter-spacing: -0.025em; color: var(--text-muted); }
-.heroArt { position: relative; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 0.5rem; min-width: 0; padding: 2.5rem 1.5rem; border: 1px solid var(--border-color); border-radius: 2rem; background: radial-gradient(ellipse at top, rgba(37, 99, 235, 0.18), transparent 70%), var(--card-bg); }
+.heroArt { position: relative; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 0.5rem; min-width: 0; padding: 2.5rem 1.5rem; border: 1px solid var(--border-color); border-radius: 2rem; background: radial-gradient(ellipse at top, color-mix(in srgb, var(--secondary-color) 18%, transparent), transparent 70%), var(--card-bg); }
 .heroIcon { width: min(100%, 256px); height: auto; border-radius: 2rem; box-shadow: var(--shadow-lg); margin-bottom: 1.25rem; }
 .heroArt p { font-weight: 600; }
 .heroArt span { color: var(--text-muted); font-size: 0.875rem; text-align: center; }

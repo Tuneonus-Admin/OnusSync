@@ -69,6 +69,28 @@ export async function api<T>(path: string, init: RequestInit = {}): Promise<T> {
   }
 }
 
+// Downloads a file (e.g. an invoice PDF) with the same token and refresh handling as api().
+export async function download(path: string, fallbackName: string): Promise<void> {
+  const get = () => fetch(`${API_URL}/api${path}`, {
+    headers: accessToken ? { Authorization: `Bearer ${accessToken}` } : {},
+    credentials: "include",
+  });
+  let res = await get();
+  if (res.status === 401 && (await refreshSession())) res = await get();
+  if (res.status === 401) onSessionLost?.();
+  if (!res.ok) {
+    const body = await res.json().catch(() => ({}));
+    throw new ApiError(body.message || body.error || "Download failed", res.status);
+  }
+  const name = /filename="([^"]+)"/.exec(res.headers.get("Content-Disposition") ?? "")?.[1] ?? fallbackName;
+  const url = URL.createObjectURL(await res.blob());
+  const a = document.createElement("a");
+  a.href = url;
+  a.download = name;
+  a.click();
+  setTimeout(() => URL.revokeObjectURL(url), 1000);
+}
+
 export async function login(email: string, password: string): Promise<AdminUser> {
   const s = await raw<SessionResponse>("/auth/login", { method: "POST", body: JSON.stringify({ email, password }) });
   accessToken = s.accessToken;

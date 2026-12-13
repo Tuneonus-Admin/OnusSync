@@ -47,13 +47,13 @@ export default function Navbar() {
   };
 
   const navLinks = [
-    { name: 'About', href: '/#about' },
+    { name: 'About', href: '/about' },
     { name: 'Services', href: '/services' },
     { name: 'Apps', href: '/apps' },
     { name: 'Portfolio', href: '/#portfolio' },
     { name: 'Blog', href: '/blog' },
     { name: 'FAQ', href: '/#faq' },
-    { name: 'Contact Us', href: '/#contact-form' },
+    { name: 'Contact Us', href: '/contact-us' },
   ];
 
   return (
@@ -83,7 +83,7 @@ export default function Navbar() {
             >
               {mounted && (theme === 'dark' ? '☀️' : '🌙')}
             </button>
-            <Button variant="primary" onClick={openContact}>Discuss Your Project</Button>
+            <Button variant="primary" className={styles.navCta} onClick={openContact}>Discuss Your Project</Button>
           </div>
         </nav>
 
@@ -125,7 +125,7 @@ export default function Navbar() {
              >
                {mounted && (theme === 'dark' ? '☀️' : '🌙')}
              </button>
-             <Button variant="primary" onClick={openContact} style={{ flex: 1 }}>Discuss Project</Button>
+             <Button variant="primary" className={styles.navCta} onClick={openContact} style={{ flex: 1 }}>Discuss Project</Button>
           </li>
         </ul>
       </div>

@@ -2,11 +2,12 @@
 
 import { useState } from 'react';
 import { ContactError, submitLead } from './contactService';
+import type { FormSource } from './contactOptions';
 import { emptyValues, validate, type ContactErrors, type ContactValues } from './validation';
 
 type Status = 'idle' | 'submitting' | 'success' | 'error';
 
-export function useContactForm() {
+export function useContactForm(source: FormSource) {
   const [values, setValues] = useState<ContactValues>(emptyValues);
   const [errors, setErrors] = useState<ContactErrors>({});
   const [status, setStatus] = useState<Status>('idle');
@@ -25,7 +26,7 @@ export function useContactForm() {
     setStatus('submitting');
     setFormError('');
     try {
-      await submitLead(values, window.location.pathname);
+      await submitLead(values, window.location.pathname, source);
       setValues(emptyValues);
       setStatus('success');
     } catch (err) {

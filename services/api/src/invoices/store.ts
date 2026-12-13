@@ -52,8 +52,8 @@ const params = (d: InvoiceData) => [d.issueDate, d.dueDate, d.clientName, d.clie
   d.discountValue, d.subtotal, d.discountAmount, d.taxAmount, d.total, d.notes];
 // sent_at / paid_at are set the first time an invoice reaches that status.
 const stampSql = (s: string) =>
-  `sent_at = CASE WHEN ${s} IN ('sent','paid') THEN COALESCE(sent_at, now()) ELSE sent_at END,
-   paid_at = CASE WHEN ${s} = 'paid' THEN COALESCE(paid_at, now()) WHEN ${s} <> 'paid' THEN NULL ELSE paid_at END`;
+  `sent_at = CASE WHEN ${s}::text IN ('sent','paid') THEN COALESCE(sent_at, now()) ELSE sent_at END,
+   paid_at = CASE WHEN ${s}::text = 'paid' THEN COALESCE(paid_at, now()) WHEN ${s}::text <> 'paid' THEN NULL ELSE paid_at END`;
 
 export const neonInvoiceStore: InvoiceStore = {
   async nextNumber(fy) {
@@ -67,8 +67,8 @@ export const neonInvoiceStore: InvoiceStore = {
       `INSERT INTO invoices (number, issue_date, due_date, client_name, client_business, client_email, client_phone,
         client_address, client_gstin, currency, items, tax_label, tax_percent, discount_type, discount_value, subtotal,
         discount_amount, tax_amount, total, notes, status, created_by, sent_at, paid_at)
-       VALUES ($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11::jsonb,$12,$13,$14,$15,$16,$17,$18,$19,$20,$21,$22,
-        CASE WHEN $21 IN ('sent','paid') THEN now() END, CASE WHEN $21 = 'paid' THEN now() END)
+       VALUES ($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11::jsonb,$12,$13,$14,$15,$16,$17,$18,$19,$20,$21::text,$22,
+        CASE WHEN $21::text IN ('sent','paid') THEN now() END, CASE WHEN $21::text = 'paid' THEN now() END)
        RETURNING *`, [number, ...params(d), status, createdBy]);
     return toInvoice(rows[0] as Row);
   },
@@ -76,13 +76,13 @@ export const neonInvoiceStore: InvoiceStore = {
     const rows = await q<Row>(
       `UPDATE invoices SET issue_date=$2, due_date=$3, client_name=$4, client_business=$5, client_email=$6, client_phone=$7,
         client_address=$8, client_gstin=$9, currency=$10, items=$11::jsonb, tax_label=$12, tax_percent=$13, discount_type=$14,
-        discount_value=$15, subtotal=$16, discount_amount=$17, tax_amount=$18, total=$19, notes=$20, status=$21,
+        discount_value=$15, subtotal=$16, discount_amount=$17, tax_amount=$18, total=$19, notes=$20, status=$21::text,
         ${stampSql('$21')}, updated_at=now()
        WHERE id = $1 RETURNING *`, [id, ...params(d), status]);
     return rows[0] ? toInvoice(rows[0]) : null;
   },
   async setStatus(id, status) {
-    const rows = await q<Row>(`UPDATE invoices SET status=$2, ${stampSql('$2')}, updated_at=now() WHERE id=$1 RETURNING *`, [id, status]);
+    const rows = await q<Row>(`UPDATE invoices SET status=$2::text, ${stampSql('$2')}, updated_at=now() WHERE id=$1 RETURNING *`, [id, status]);
     return rows[0] ? toInvoice(rows[0]) : null;
   },
   async get(id) {

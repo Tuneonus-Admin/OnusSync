@@ -46,7 +46,7 @@ const toPost = (r: Row): Post => ({
 const q = async (text: string, params: unknown[] = []) => (await sql.query(text, params)) as Row[];
 const likeEscape = (v: string) => `%${v.replace(/[\\%_]/g, (m) => `\\${m}`)}%`;
 // First publish sets published_at; unpublish keeps it so the original date stays.
-const publishedAtSql = (n: string) => `CASE WHEN ${n} = 'published' THEN COALESCE(published_at, now()) ELSE published_at END`;
+const publishedAtSql = (n: string) => `CASE WHEN ${n}::text = 'published' THEN COALESCE(published_at, now()) ELSE published_at END`;
 
 export const neonBlogStore: BlogStore = {
   async listPublished() {
@@ -76,7 +76,7 @@ export const neonBlogStore: BlogStore = {
     const rows = await q(
       `INSERT INTO blog_posts (slug, title, excerpt, content_md, content_html, cover_image_url, cover_image_alt, category,
         author_name, reading_minutes, status, published_at, created_by)
-       VALUES ($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11, CASE WHEN $11 = 'published' THEN now() END, $12) RETURNING *`,
+       VALUES ($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11::text, CASE WHEN $11::text = 'published' THEN now() END, $12) RETURNING *`,
       [p.slug, p.title, p.excerpt, p.contentMd, p.contentHtml, p.coverImageUrl, p.coverImageAlt, p.category,
         p.authorName, p.readingMinutes, p.status, createdBy]);
     return toPost(rows[0] as Row);
@@ -84,7 +84,7 @@ export const neonBlogStore: BlogStore = {
   async update(id, p) {
     const rows = await q(
       `UPDATE blog_posts SET slug=$2, title=$3, excerpt=$4, content_md=$5, content_html=$6, cover_image_url=$7,
-        cover_image_alt=$8, category=$9, author_name=$10, reading_minutes=$11, status=$12,
+        cover_image_alt=$8, category=$9, author_name=$10, reading_minutes=$11, status=$12::text,
         published_at=${publishedAtSql('$12')}, updated_at=now()
        WHERE id = $1 RETURNING *`,
       [id, p.slug, p.title, p.excerpt, p.contentMd, p.contentHtml, p.coverImageUrl, p.coverImageAlt, p.category,
@@ -93,7 +93,7 @@ export const neonBlogStore: BlogStore = {
   },
   async setStatus(id, status) {
     const rows = await q(
-      `UPDATE blog_posts SET status=$2, published_at=${publishedAtSql('$2')}, updated_at=now() WHERE id=$1 RETURNING *`,
+      `UPDATE blog_posts SET status=$2::text, published_at=${publishedAtSql('$2')}, updated_at=now() WHERE id=$1 RETURNING *`,
       [id, status]);
     return rows[0] ? toPost(rows[0]) : null;
   },

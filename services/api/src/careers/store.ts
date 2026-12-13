@@ -72,7 +72,7 @@ const toApp = (r: AppRow): Application => ({
 const q = async <T>(text: string, params: unknown[] = []) => (await sql.query(text, params)) as T[];
 const likeEscape = (v: string) => `%${v.replace(/[\\%_]/g, (m) => `\\${m}`)}%`;
 // First open sets opened_at; closing keeps it.
-const openedAtSql = (n: string) => `CASE WHEN ${n} = 'open' THEN COALESCE(opened_at, now()) ELSE opened_at END`;
+const openedAtSql = (n: string) => `CASE WHEN ${n}::text = 'open' THEN COALESCE(opened_at, now()) ELSE opened_at END`;
 const APP_SELECT = `SELECT a.*, r.slug AS role_slug FROM job_applications a LEFT JOIN job_roles r ON r.id = a.role_id`;
 
 export const neonCareersStore: CareersStore = {
@@ -104,7 +104,7 @@ export const neonCareersStore: CareersStore = {
     const rows = await q<RoleRow>(
       `INSERT INTO job_roles (slug, title, department, location, employment_type, work_mode, summary, description_md,
         description_html, status, opened_at, created_by)
-       VALUES ($1,$2,$3,$4,$5,$6,$7,$8,$9,$10, CASE WHEN $10 = 'open' THEN now() END, $11) RETURNING *`,
+       VALUES ($1,$2,$3,$4,$5,$6,$7,$8,$9,$10::text, CASE WHEN $10::text = 'open' THEN now() END, $11) RETURNING *`,
       [p.slug, p.title, p.department, p.location, p.employmentType, p.workMode, p.summary, p.descriptionMd,
         p.descriptionHtml, p.status, createdBy]);
     return toRole(rows[0] as RoleRow);
@@ -112,7 +112,7 @@ export const neonCareersStore: CareersStore = {
   async updateRole(id, p) {
     const rows = await q<RoleRow>(
       `UPDATE job_roles SET slug=$2, title=$3, department=$4, location=$5, employment_type=$6, work_mode=$7, summary=$8,
-        description_md=$9, description_html=$10, status=$11, opened_at=${openedAtSql('$11')}, updated_at=now()
+        description_md=$9, description_html=$10, status=$11::text, opened_at=${openedAtSql('$11')}, updated_at=now()
        WHERE id = $1 RETURNING *`,
       [id, p.slug, p.title, p.department, p.location, p.employmentType, p.workMode, p.summary, p.descriptionMd,
         p.descriptionHtml, p.status]);
@@ -120,7 +120,7 @@ export const neonCareersStore: CareersStore = {
   },
   async setRoleStatus(id, status) {
     const rows = await q<RoleRow>(
-      `UPDATE job_roles SET status=$2, opened_at=${openedAtSql('$2')}, updated_at=now() WHERE id=$1 RETURNING *`, [id, status]);
+      `UPDATE job_roles SET status=$2::text, opened_at=${openedAtSql('$2')}, updated_at=now() WHERE id=$1 RETURNING *`, [id, status]);
     return rows[0] ? toRole(rows[0]) : null;
   },
   async removeRole(id) {

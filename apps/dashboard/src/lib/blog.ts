@@ -18,6 +18,7 @@ export interface PostSummary {
   status: PostStatus;
   publishedAt: string | null;
   updatedAt: string;
+  viewCount?: number;
 }
 
 export interface Post extends PostSummary {

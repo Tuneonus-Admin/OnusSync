@@ -69,6 +69,19 @@ export function useInvoices(f: InvoiceFilters) {
   });
 }
 
+export interface InvoiceStats {
+  count: number;
+  byStatus: Record<InvoiceStatus, number>;
+  byCurrency: { currency: string; total: string; paid: string }[];
+}
+
+export function useInvoiceStats() {
+  return useQuery({
+    queryKey: [...keys.all, "stats"],
+    queryFn: () => api<{ data: InvoiceStats }>("/admin/invoices/stats").then((r) => r.data),
+  });
+}
+
 export function useInvoice(id: number | null) {
   return useQuery({
     queryKey: keys.one(id ?? 0),

@@ -13,7 +13,15 @@ export interface Invoice extends InvoiceData {
 
 export interface InvoiceFilters { page: number; limit: number; status?: InvoiceStatus; search?: string }
 
+/** Invoice count and money per currency, for the admin summary row. Amounts are strings to keep paise exact. */
+export interface InvoiceStats {
+  count: number;
+  byStatus: Record<InvoiceStatus, number>;
+  byCurrency: { currency: string; total: string; paid: string }[];
+}
+
 export interface InvoiceStore {
+  stats(): Promise<InvoiceStats>;
   nextNumber(fy: string): Promise<number>;
   create(number: string, d: InvoiceData, status: InvoiceStatus, createdBy: string): Promise<Invoice>;
   update(id: number, d: InvoiceData, status: InvoiceStatus): Promise<Invoice | null>;
@@ -106,4 +114,29 @@ export const neonInvoiceStore: InvoiceStore = {
   async remove(id) {
     return (await q(`DELETE FROM invoices WHERE id = $1 RETURNING id`, [id])).length > 0;
   },
+  async stats() {
+    const rows = (await sql.query(
+      `SELECT currency, status, count(*)::int AS n, sum(total)::text AS amount FROM invoices GROUP BY currency, status`,
+    )) as { currency: string; status: InvoiceStatus; n: number; amount: string }[];
+    return summarizeInvoices(rows);
+  },
 };
+
+export function summarizeInvoices(rows: { currency: string; status: InvoiceStatus; n: number; amount: string }[]): InvoiceStats {
+  const byStatus: Record<InvoiceStatus, number> = { draft: 0, sent: 0, paid: 0 };
+  const money = new Map<string, { total: number; paid: number }>();
+  for (const r of rows) {
+    byStatus[r.status] = (byStatus[r.status] ?? 0) + Number(r.n);
+    if (r.status === 'draft') continue; // Drafts are not billed yet.
+    const m = money.get(r.currency) ?? { total: 0, paid: 0 };
+    const paise = Math.round(Number(r.amount) * 100);
+    m.total += paise;
+    if (r.status === 'paid') m.paid += paise;
+    money.set(r.currency, m);
+  }
+  return {
+    count: byStatus.draft + byStatus.sent + byStatus.paid,
+    byStatus,
+    byCurrency: [...money].map(([currency, m]) => ({ currency, total: (m.total / 100).toFixed(2), paid: (m.paid / 100).toFixed(2) })),
+  };
+}

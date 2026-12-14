@@ -9,7 +9,7 @@ import type { LeadAdminStore } from '../admin/store';
 import { COMPANY_DEFAULTS, type CompanySettings, type CompanyStore } from '../settings/company';
 import { createTemplateSource, renderTemplate, type EmailTemplateStore, type StoredTemplate } from '../settings/emailTemplates';
 import { computeTotals, financialYear } from './schema';
-import type { Invoice, InvoiceStore } from './store';
+import { summarizeInvoices, type Invoice, type InvoiceStore } from './store';
 import type { LeadInput } from '../leads/schema';
 import { createResendMailer } from '../leads/email';
 
@@ -24,6 +24,7 @@ function memory() {
   let id = 1;
   const now = () => new Date().toISOString();
   const invoiceStore: InvoiceStore = {
+    async stats() { return summarizeInvoices(invoices.map((x) => ({ currency: x.currency, status: x.status, n: 1, amount: String(x.total) }))); },
     async nextNumber(fy) { counters.set(fy, (counters.get(fy) ?? 0) + 1); return counters.get(fy) as number; },
     async create(number, d, status, createdBy) {
       const inv: Invoice = { ...d, id: id++, number, status, createdBy, createdAt: now(), updatedAt: now(),
@@ -122,6 +123,11 @@ test('create, number, pdf, email and delete rules', async () => {
   assert.equal(mail.status, 200);
   assert.equal((await mail.json() as { data: Invoice }).data.status, 'sent');
   assert.equal(t.sent[0]?.to, 'client@example.com');
+
+  const stats = await (await t.call('/invoices/stats')).json() as { data: { count: number; byStatus: Record<string, number>; byCurrency: { total: string }[] } };
+  assert.equal(stats.data.count, 2);
+  assert.equal(stats.data.byStatus.sent, 1);
+  assert.equal(stats.data.byCurrency[0]?.total, '65843.87');
   assert.equal(t.sent[0]?.subject, 'Invoice INV/2026-27/0001 from TuneOnus');
   assert.match(t.sent[0]?.html ?? '', /INR 65,843\.87/);
 

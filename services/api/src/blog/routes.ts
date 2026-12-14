@@ -1,3 +1,4 @@
+import { createHash } from 'node:crypto';
 import { Router, type NextFunction, type Request, type Response } from 'express';
 import { z } from 'zod';
 import { currentAdmin, requireAuth } from '../auth/middleware';
@@ -55,6 +56,24 @@ export function createPublicBlogRouter(store: BlogStore) {
     const post = SLUG_RE.test(slug) ? await store.getPublished(slug) : null;
     if (!post) return res.status(404).json({ success: false, message: 'Post not found' });
     res.json({ success: true, data: toPublic(post, true) });
+  }));
+  // Called once by the post page in the browser. The raw IP is never stored, only a hash with the day.
+  router.post('/posts/:slug/view', ah(async (req, res) => {
+    const slug = String(req.params.slug ?? '');
+    if (!SLUG_RE.test(slug)) return res.status(404).json({ success: false, message: 'Post not found' });
+    const day = new Date().toISOString().slice(0, 10);
+    const visitor = createHash('sha256').update(`${req.ip ?? ''}|${req.get('user-agent') ?? ''}|${day}`).digest('hex');
+    let views: number | null;
+    try {
+      views = await store.recordView(slug, visitor);
+    } catch (e) {
+      // Before migrations/006 runs the view table is missing: skip counting, don't break the page.
+      const code = (e as { code?: string })?.code;
+      if (code !== '42P01' && code !== '42703') throw e;
+      return res.json({ success: true, counted: false });
+    }
+    if (views === null) return res.status(404).json({ success: false, message: 'Post not found' });
+    res.json({ success: true, views });
   }));
   return router;
 }

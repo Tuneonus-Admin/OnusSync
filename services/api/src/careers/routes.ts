@@ -192,6 +192,10 @@ export function createAdminCareersRouter(store: CareersStore, rebuild: Rebuild) 
   }));
 
   // Applications
+  router.get('/applications/stats', ah(async (_req, res) => {
+    res.json({ success: true, data: await store.applicationStats() });
+  }));
+
   router.get('/applications', ah(async (req, res) => {
     const page = Math.max(1, Number(req.query.page) || 1);
     const limit = Math.min(500, Math.max(1, Number(req.query.limit) || 20));

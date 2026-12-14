@@ -79,7 +79,7 @@ export default function BlogListPage() {
           <div className={styles.scroll}>
             <table className={styles.table}>
               <thead>
-                <tr><th>Post</th><th>Category</th><th>Status</th><th>Published</th><th>Updated</th><th><span className="sr-only">Actions</span></th></tr>
+                <tr><th>Post</th><th>Category</th><th>Status</th><th>Published</th><th>Views</th><th>Updated</th><th><span className="sr-only">Actions</span></th></tr>
               </thead>
               <tbody>
                 {posts.map((p) => (
@@ -95,6 +95,7 @@ export default function BlogListPage() {
                       </span>
                     </td>
                     <td className={styles.nowrap}>{formatDate(p.publishedAt)}</td>
+                    <td>{p.viewCount ?? 0}</td>
                     <td className={styles.nowrap}>{formatDate(p.updatedAt)}</td>
                     <td>
                       <div className={styles.rowActions}>

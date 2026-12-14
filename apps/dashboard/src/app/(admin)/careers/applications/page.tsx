@@ -4,10 +4,11 @@ import { Suspense, useState } from "react";
 import { useSearchParams } from "next/navigation";
 import { ChevronLeft, ChevronRight, Download, RefreshCw, Search } from "lucide-react";
 import CareersTabs from "@/features/careers/CareersTabs";
+import StatStrip from "@/components/StatStrip";
 import ApplicationDrawer from "@/features/careers/ApplicationDrawer";
 import { formatDateTime } from "@/lib/leads";
 import {
-  APPLICATION_STATUSES, appStatus, fetchApplications, useApplications, useRoles,
+  APPLICATION_STATUSES, appStatus, fetchApplications, useApplicationStats, useApplications, useRoles,
   type Application, type ApplicationFilters,
 } from "@/lib/careers";
 import styles from "../../leads/leads.module.css";
@@ -34,6 +35,7 @@ function ApplicationsInner() {
   const [exporting, setExporting] = useState(false);
   const [exportError, setExportError] = useState("");
   const { data, isLoading, isFetching, error, refetch } = useApplications(filters);
+  const { data: stats } = useApplicationStats();
   const { data: roles = [] } = useRoles();
   const apps = data?.data ?? [];
   const p = data?.pagination;
@@ -64,6 +66,13 @@ function ApplicationsInner() {
   return (
     <>
       <CareersTabs />
+      {stats && (
+        <StatStrip label="Application summary" items={[
+          { label: "Applications", value: stats.total },
+          ...APPLICATION_STATUSES.filter((s) => stats.byStatus[s.value]).map((s) => ({ label: s.label, value: stats.byStatus[s.value] ?? 0 })),
+          ...stats.byRole.slice(0, 4).map((r) => ({ label: r.roleTitle, value: r.count })),
+        ]} />
+      )}
       <section className={`card ${styles.toolbar}`}>
         <div className={styles.search}>
           <Search size={18} aria-hidden />

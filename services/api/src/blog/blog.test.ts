@@ -14,6 +14,7 @@ config.jwt.refreshSecret = 'test-refresh-secret';
 
 function memoryStore(): BlogStore {
   const posts: Post[] = [];
+  const seen = new Set<string>();
   let nextId = 1;
   const now = () => new Date().toISOString();
   return {
@@ -23,7 +24,7 @@ function memoryStore(): BlogStore {
     async get(id) { return posts.find((p) => p.id === id) ?? null; },
     async slugTaken(slug, exceptId) { return posts.some((p) => p.slug === slug && p.id !== exceptId); },
     async create(input, createdBy) {
-      const post: Post = { ...input, id: nextId++, createdBy, createdAt: now(), updatedAt: now(),
+      const post: Post = { ...input, id: nextId++, createdBy, viewCount: 0, createdAt: now(), updatedAt: now(),
         publishedAt: input.status === 'published' ? now() : null };
       posts.push(post);
       return post;
@@ -46,6 +47,12 @@ function memoryStore(): BlogStore {
       if (i < 0) return false;
       posts.splice(i, 1);
       return true;
+    },
+    async recordView(slug, visitor) {
+      const p = posts.find((x) => x.slug === slug && x.status === 'published');
+      if (!p) return null;
+      if (!seen.has(`${p.id}|${visitor}`)) { seen.add(`${p.id}|${visitor}`); p.viewCount++; }
+      return p.viewCount;
     },
   };
 }
@@ -110,6 +117,29 @@ test('publish shows the post publicly and starts a rebuild', async () => {
   // Deleting a published post rebuilds again.
   await t.call(`/admin/blog/${created.data.id}`, { method: 'DELETE' });
   assert.equal(t.rebuilds(), 2);
+  t.close();
+});
+
+test('views count once per visitor and only for published posts', async () => {
+  const t = setup();
+  const created = (await (await t.call('/admin/blog', { method: 'POST', body: draft })).json()) as { data: Post };
+  assert.equal((await t.call('/blog/posts/hello-blog-world/view', { method: 'POST', auth: false })).status, 404);
+  await t.call(`/admin/blog/${created.data.id}/status`, { method: 'PATCH', body: { status: 'published' } });
+  const first = (await (await t.call('/blog/posts/hello-blog-world/view', { method: 'POST', auth: false })).json()) as { views: number };
+  const again = (await (await t.call('/blog/posts/hello-blog-world/view', { method: 'POST', auth: false })).json()) as { views: number };
+  assert.equal(first.views, 1);
+  assert.equal(again.views, 1);
+  const list = (await (await t.call('/admin/blog')).json()) as { data: Post[] };
+  assert.equal(list.data[0]?.viewCount, 1);
+  t.close();
+});
+
+test('API sends security headers', async () => {
+  const t = setup();
+  const res = await t.call('/blog/posts', { auth: false });
+  assert.equal(res.headers.get('x-content-type-options'), 'nosniff');
+  assert.equal(res.headers.get('x-powered-by'), null);
+  assert.match(res.headers.get('content-security-policy') ?? '', /default-src 'none'/);
   t.close();
 });
 

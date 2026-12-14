@@ -5,6 +5,7 @@ import Navbar from '@/shared/layout/Navbar';
 import Footer from '@/shared/layout/Footer';
 import { PostAuthor, PostCard, PostCover, RecentPosts } from '@/features/blog/BlogParts';
 import { getPost, getPosts } from '@/features/blog/blogApi';
+import PostViewTracker from '@/features/blog/PostViewTracker';
 import styles from '@/features/blog/Blog.module.css';
 import { JsonLd } from '@/shared/seo/JsonLd';
 import { blogPostJsonLd } from '@/shared/seo/structuredData';
@@ -52,6 +53,7 @@ export default async function BlogPostPage({ params }: Props) {
   return (
     <>
       <JsonLd data={blogPostJsonLd(post)} />
+      <PostViewTracker slug={post.slug} />
       <Navbar />
       <main className={`section ${styles.page}`}>
         <div className="container">

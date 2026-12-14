@@ -56,6 +56,15 @@ export function createAdminInvoicesRouter(deps: {
     });
   }));
 
+  router.get('/stats', ah(async (_req, res) => {
+    try {
+      res.json({ success: true, data: await deps.store.stats() });
+    } catch (e) {
+      if (!missingTable(e)) throw e;
+      res.json({ success: true, data: { count: 0, byStatus: { draft: 0, sent: 0, paid: 0 }, byCurrency: [] } });
+    }
+  }));
+
   router.get('/:id', ah(async (req, res) => {
     const id = idParam(req.params.id);
     const inv = id ? await deps.store.get(id) : null;

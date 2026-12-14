@@ -18,6 +18,16 @@ export type IndustryPage = {
   aiUses: string[];
   technologies: string[];
   services: string[];
+  /** Systems the app usually connects to. */
+  integrationsIntro: string;
+  integrations: IndustryPoint[];
+  /** How data is kept safe; badges are practices we follow, not certificates. */
+  securityIntro: string;
+  security: IndustryPoint[];
+  securityBadges: string[];
+  /** Where the field is heading: first line, then the closing line with its highlighted words. */
+  futureIntro: string;
+  future: { lead: string; close: string; highlight: string };
   faqs: ServiceFaq[];
 };
 
@@ -47,6 +57,24 @@ export const industryPages: IndustryPage[] = [
     aiUses: ['Automatic expense categorisation', 'Monthly spending summaries in plain language', 'Budget overrun alerts', 'Receipt and SMS text extraction', 'Chat assistant for "where did my money go?" questions', 'Anomaly hints for unusual spending'],
     technologies: ['Android', 'React Native', 'TypeScript', 'Node.js', 'PostgreSQL', 'Python', 'LLM APIs'],
     services: ['ai-development', 'mobile-development', 'backend-api-development'],
+    integrationsIntro: 'A money app is only as useful as the data it can reach, so we plan its connections from day one.',
+    integrations: [
+      { title: 'Payments and banking data', text: 'Payment gateways, UPI flows and bank statement imports (CSV, PDF, SMS) so records stay complete without manual typing.' },
+      { title: 'Reports and back office', text: 'Exports to PDF, CSV and JSON, accounting tools and admin dashboards, so users and teams see the same numbers.' },
+    ],
+    securityIntro: 'Financial data is personal. Every feature is built so users stay in control of what is stored and shared.',
+    security: [
+      { title: 'Data kept to a minimum', text: 'We collect only what a feature needs, keep data on the device where it fits and explain storage in plain words.' },
+      { title: 'Protected access', text: 'Encrypted connections, least-privilege roles, secure sign-in and app lock options for sensitive screens.' },
+      { title: 'Ready for change', text: 'Consent screens, data export and delete options designed in, so new rules do not need a rewrite.' },
+    ],
+    securityBadges: ['Encrypted in transit', 'Least-privilege access', 'Privacy-first design'],
+    futureIntro: 'Personal finance is moving from record keeping to guidance.',
+    future: {
+      lead: 'AI that explains spending, predicts the month ahead and spots unusual charges will soon be a basic part of every money app.',
+      close: 'Teams that build clean data and trusted AI features now will be ready to',
+      highlight: 'win and keep users as expectations rise',
+    },
     faqs: [
       { question: 'Can TuneOnus build a personal finance or budgeting app?', answer: 'Yes. We built PaisiQ, our own expense and budget tracker, and can build similar apps for Android, iOS and the web, scoped to your users and data needs.' },
       { question: 'How do you handle sensitive financial data?', answer: 'We keep data on the device where possible, collect only what the feature needs, protect data in transit and at rest, and explain storage clearly to users.' },
@@ -78,6 +106,24 @@ export const industryPages: IndustryPage[] = [
     aiUses: ['Personal AI fitness coach chat', 'Workout suggestions from history and goals', 'Meal photo and voice logging', 'Nutrition estimates from barcodes', 'Weekly progress summaries', 'Motivation nudges at the right time'],
     technologies: ['Android', 'React Native', 'TypeScript', 'Node.js', 'PostgreSQL', 'Gemini API'],
     services: ['ai-development', 'mobile-development', 'ai-agent-development'],
+    integrationsIntro: 'Fitness data lives in many places. We connect the app to the sources users already rely on.',
+    integrations: [
+      { title: 'Health and device data', text: 'Health Connect, Apple Health, step counters and wearables, so activity and sleep data flow in without extra effort.' },
+      { title: 'Food, payments and messages', text: 'Barcode and nutrition databases, subscription billing and push or WhatsApp reminders that keep users on track.' },
+    ],
+    securityIntro: 'Body measurements and health notes are sensitive. We treat them that way from the first screen to the last backup.',
+    security: [
+      { title: 'Clear consent', text: 'Users choose what to share, with simple screens that explain why each permission is needed.' },
+      { title: 'Protected records', text: 'Encrypted connections, secure sign-in and role-based access for coaches and admins.' },
+      { title: 'Safe AI limits', text: 'The AI coach stays within general guidance and points users to professionals for medical questions.' },
+    ],
+    securityBadges: ['Encrypted in transit', 'Consent-based sharing', 'Safe AI guidance'],
+    futureIntro: 'Fitness apps are becoming personal coaches that learn from every workout and meal.',
+    future: {
+      lead: 'AI coaching, voice and photo logging, and data from wearables are turning simple trackers into daily companions.',
+      close: 'Products that add useful, safe AI now will be best placed to',
+      highlight: 'keep users moving for the long term',
+    },
     faqs: [
       { question: 'Can TuneOnus build a fitness app with an AI coach?', answer: 'Yes. FitOnus, our own app, uses a Gemini-powered coach. We can build a similar coach for your app, tuned to your users, content and safety limits.' },
       { question: 'Does an AI fitness coach replace a doctor or trainer?', answer: 'No. The coach gives general guidance and motivation. We design clear limits and messages that point users to professionals for medical questions.' },

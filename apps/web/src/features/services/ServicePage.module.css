@@ -1,4 +1,4 @@
-.main { position: relative; z-index: 1; overflow: hidden; }
+.main { position: relative; z-index: 1; overflow: clip; }
 .hero { position: relative; isolation: isolate; padding: 8.5rem 0 5rem; background: radial-gradient(circle at 70% 20%, color-mix(in srgb, var(--accent-color) 12%, transparent), transparent 35%), radial-gradient(circle at 20% 10%, color-mix(in srgb, var(--secondary-color) 16%, transparent), transparent 38%); border-bottom: 1px solid var(--border-color); }
 .hero::before { content: ''; position: absolute; inset: 0; z-index: -1; background-image: linear-gradient(var(--border-color) 1px, transparent 1px), linear-gradient(90deg, var(--border-color) 1px, transparent 1px); background-size: 48px 48px; opacity: .35; mask-image: radial-gradient(ellipse at 60% 30%, black, transparent 70%); pointer-events: none; }
 .breadcrumbs { display: flex; flex-wrap: wrap; gap: .55rem; margin-bottom: 2.5rem; color: var(--text-muted); font-size: .875rem; }

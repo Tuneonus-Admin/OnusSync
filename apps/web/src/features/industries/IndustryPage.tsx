@@ -8,6 +8,7 @@ import Navbar from '@/shared/layout/Navbar';
 import Footer from '@/shared/layout/Footer';
 import Process from '@/features/home/Process';
 import { ScrollReveal } from '@/shared/ui/ScrollReveal';
+import ScrollStack from '@/shared/ui/ScrollStack';
 import styles from '@/features/services/ServicePage.module.css';
 
 export default function IndustryPage({ industry }: { industry: IndustryPageData }) {
@@ -47,7 +48,7 @@ export default function IndustryPage({ industry }: { industry: IndustryPageData 
         <section className={`section ${styles.altSection}`}>
           <div className="container">
             <SectionHeading title="How TuneOnus Helps" description="Practical answers we design into every build." />
-            <PointGrid items={industry.solutions} highlight />
+            <ScrollStack items={industry.solutions} />
           </div>
         </section>
 

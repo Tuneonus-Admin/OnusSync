@@ -2,19 +2,19 @@
 :root {
   /* Brand Colors */
   --primary-color: #0B1220;
-  --secondary-color: #2563EB;
-  --accent-color: #22D3EE;
+  --secondary-color: #6366F1;
+  --accent-color: #38BDF8;
   
   /* Theme Colors (Default: Dark) */
-  --background-color: #020617; /* Very dark slate, almost black */
+  --background-color: #0B0D14;
   --text-color: #f8fafc;
   --text-muted: #94a3b8;
-  --card-bg: #0f172a;
-  --border-color: #1e293b;
-  --hover-bg: #1e293b;
+  --card-bg: #131622;
+  --border-color: #262A3A;
+  --hover-bg: #1A1E2E;
 
   /* Gradients */
-  --gradient-soft: linear-gradient(135deg, rgba(37, 99, 235, 0.1) 0%, rgba(34, 211, 238, 0.1) 100%);
+  --gradient-soft: linear-gradient(135deg, rgba(99, 102, 241, 0.1) 0%, rgba(56, 189, 248, 0.1) 100%);
   --gradient-accent: linear-gradient(135deg, var(--secondary-color) 0%, var(--accent-color) 100%);
   --gradient-dark: linear-gradient(135deg, #0B1220 0%, #1e293b 100%);
   
@@ -38,10 +38,10 @@
   --shadow-sm: 0 1px 2px 0 rgba(0, 0, 0, 0.5);
   --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.6), 0 2px 4px -1px rgba(0, 0, 0, 0.5);
   --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.8), 0 4px 6px -2px rgba(0, 0, 0, 0.6);
-  --shadow-glow: 0 0 15px rgba(34, 211, 238, 0.5);
+  --shadow-glow: 0 0 15px rgba(56, 189, 248, 0.5);
   
   /* Glassmorphism */
-  --glass-bg: rgba(15, 23, 42, 0.7);
+  --glass-bg: rgba(19, 22, 34, 0.7);
   --glass-border: rgba(255, 255, 255, 0.1);
 
   /* Transitions */
@@ -59,13 +59,14 @@
 }
 
 :root[data-theme='light'] {
-  --background-color: #ffffff;
+  --background-color: #F7F4EE;
+  --secondary-color: #4338CA;
   --text-color: #0B1220;
   --text-muted: #4b5563;
-  --card-bg: #ffffff;
-  --border-color: #e5e7eb;
-  --hover-bg: #f3f4f6;
-  --gradient-soft: linear-gradient(135deg, rgba(37, 99, 235, 0.05) 0%, rgba(34, 211, 238, 0.05) 100%);
+  --card-bg: #FFFDF8;
+  --border-color: #DED8C8;
+  --hover-bg: #EFE9DC;
+  --gradient-soft: linear-gradient(135deg, rgba(67, 56, 202, 0.05) 0%, rgba(56, 189, 248, 0.05) 100%);
   --shadow-sm: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
   --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
   --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);

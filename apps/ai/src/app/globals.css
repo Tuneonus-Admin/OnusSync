@@ -1,16 +1,16 @@
 /* Same brand tokens as apps/web (www.tuneonus.com), dark theme only. */
 :root {
   --primary-color: #0B1220;
-  --secondary-color: #2563EB;
-  --accent-color: #22D3EE;
+  --secondary-color: #6366F1;
+  --accent-color: #38BDF8;
   --brand-purple: #8B5CF6;
   --brand-purple-light: #a78bfa;
 
-  --background-color: #020617;
+  --background-color: #0B0D14;
   --text-color: #f8fafc;
   --text-muted: #94a3b8;
-  --card-bg: #0f172a;
-  --border-color: #1e293b;
+  --card-bg: #131622;
+  --border-color: #262A3A;
 
   --gradient-accent: linear-gradient(135deg, var(--secondary-color) 0%, var(--accent-color) 100%);
   --gradient-brand: linear-gradient(135deg, var(--brand-purple) 0%, var(--accent-color) 100%);

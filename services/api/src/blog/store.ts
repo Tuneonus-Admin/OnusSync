@@ -12,7 +12,7 @@ export interface Post {
   id: number; slug: string; title: string; excerpt: string; contentMd: string; contentHtml: string;
   coverImageUrl: string | null; coverImageAlt: string | null; category: string | null; authorName: string;
   readingMinutes: number; status: PostStatus; publishedAt: string | null; createdBy: string | null;
-  createdAt: string; updatedAt: string;
+  createdAt: string; updatedAt: string; viewCount: number;
 }
 
 export interface AdminListFilters { status?: PostStatus; search?: string }
@@ -27,20 +27,22 @@ export interface BlogStore {
   update(id: number, input: PostInput): Promise<Post | null>;
   setStatus(id: number, status: PostStatus): Promise<Post | null>;
   remove(id: number): Promise<boolean>;
+  /** Counts one view per visitor per day. Returns the post's total, or null when no published post has this slug. */
+  recordView(slug: string, visitor: string): Promise<number | null>;
 }
 
 type Row = {
   id: number; slug: string; title: string; excerpt: string; content_md: string; content_html: string;
   cover_image_url: string | null; cover_image_alt: string | null; category: string | null; author_name: string;
   reading_minutes: number; status: PostStatus; published_at: string | null; created_by: string | null;
-  created_at: string; updated_at: string;
+  created_at: string; updated_at: string; view_count?: number | null;
 };
 
 const toPost = (r: Row): Post => ({
   id: r.id, slug: r.slug, title: r.title, excerpt: r.excerpt, contentMd: r.content_md, contentHtml: r.content_html,
   coverImageUrl: r.cover_image_url, coverImageAlt: r.cover_image_alt, category: r.category, authorName: r.author_name,
   readingMinutes: r.reading_minutes, status: r.status, publishedAt: r.published_at, createdBy: r.created_by,
-  createdAt: r.created_at, updatedAt: r.updated_at,
+  createdAt: r.created_at, updatedAt: r.updated_at, viewCount: Number(r.view_count ?? 0),
 });
 
 const q = async (text: string, params: unknown[] = []) => (await sql.query(text, params)) as Row[];
@@ -99,5 +101,20 @@ export const neonBlogStore: BlogStore = {
   },
   async remove(id) {
     return (await q(`DELETE FROM blog_posts WHERE id = $1 RETURNING id`, [id])).length > 0;
+  },
+  async recordView(slug, visitor) {
+    const post = (await sql.query(
+      `SELECT id, view_count FROM blog_posts WHERE slug = $1::text AND status = 'published'`, [slug])) as { id: number; view_count: number }[];
+    if (!post[0]) return null;
+    // A new (post, visitor, day) row means a new view. A repeat visit the same day changes nothing.
+    const counted = (await sql.query(
+      `WITH ins AS (
+         INSERT INTO blog_post_views (post_id, visitor) VALUES ($1::int, $2::text)
+         ON CONFLICT DO NOTHING RETURNING post_id)
+       UPDATE blog_posts SET view_count = view_count + 1 WHERE id IN (SELECT post_id FROM ins) RETURNING view_count`,
+      [post[0].id, visitor])) as { view_count: number }[];
+    // Keep only today's and yesterday's rows; older ones are no longer needed to stop repeats.
+    if (Math.random() < 0.05) await sql.query(`DELETE FROM blog_post_views WHERE day < current_date - 1`);
+    return Number(counted[0]?.view_count ?? post[0].view_count);
   },
 };

@@ -8,6 +8,7 @@ import Navbar from '@/shared/layout/Navbar';
 import Footer from '@/shared/layout/Footer';
 import Process from '@/features/home/Process';
 import { ScrollReveal } from '@/shared/ui/ScrollReveal';
+import ScrollStack from '@/shared/ui/ScrollStack';
 import styles from '@/features/services/ServicePage.module.css';
 
 export default function IndustryPage({ industry }: { industry: IndustryPageData }) {
@@ -47,7 +48,7 @@ export default function IndustryPage({ industry }: { industry: IndustryPageData 
         <section className={`section ${styles.altSection}`}>
           <div className="container">
             <SectionHeading title="How TuneOnus Helps" description="Practical answers we design into every build." />
-            <PointGrid items={industry.solutions} highlight />
+            <ScrollStack items={industry.solutions} />
           </div>
         </section>
 
@@ -97,7 +98,61 @@ export default function IndustryPage({ industry }: { industry: IndustryPageData 
           </div>
         </section>
 
+        <section className="section">
+          <div className="container">
+            <SectionHeading title={`${industry.shortName} Integrations`} description={industry.integrationsIntro} center />
+            <div className={styles.integrationGrid}>
+              {industry.integrations.map((item, i) => (
+                <ScrollReveal key={item.title} direction="up" delay={i * 0.1}>
+                  <article className={styles.integrationItem}>
+                    <span className={styles.iconBox} aria-hidden="true">{i === 0 ? '⇄' : '⚙'}</span>
+                    <div>
+                      <h3>{item.title}</h3>
+                      <p>{item.text}</p>
+                    </div>
+                  </article>
+                </ScrollReveal>
+              ))}
+            </div>
+            <p className={styles.accentLine}><span aria-hidden="true" />Connected from day one<span aria-hidden="true" /></p>
+          </div>
+        </section>
+
         <Process />
+
+        <section className={`section ${styles.darkSection}`}>
+          <div className="container">
+            <SectionHeading title={`Security in ${industry.shortName} Apps`} description={industry.securityIntro} center />
+            <div className={styles.securityGrid}>
+              {industry.security.map((item, i) => (
+                <ScrollReveal key={item.title} direction="up" delay={i * 0.1}>
+                  <article className={styles.securityCard}>
+                    <span className={styles.iconBox} aria-hidden="true">{['◆', '●', '■'][i % 3]}</span>
+                    <h3>{item.title}</h3>
+                    <p>{item.text}</p>
+                    <span className={styles.securityTag}><i aria-hidden="true" /><i aria-hidden="true" /><i aria-hidden="true" />Built in</span>
+                  </article>
+                </ScrollReveal>
+              ))}
+            </div>
+            <ul className={styles.securityBadges} aria-label="Security practices">
+              {industry.securityBadges.map((b) => <li key={b}><span aria-hidden="true">✓</span>{b}</li>)}
+            </ul>
+          </div>
+        </section>
+
+        <section className="section">
+          <div className="container">
+            <SectionHeading title={`The Future of ${industry.shortName} Apps`} description={industry.futureIntro} center />
+            <ScrollReveal direction="up">
+              <div className={styles.futureCard}>
+                <p className={styles.futureLead}>{industry.future.lead}</p>
+                <hr />
+                <p>{industry.future.close} <strong>{industry.future.highlight}</strong>.</p>
+              </div>
+            </ScrollReveal>
+          </div>
+        </section>
 
         <section className={`section ${styles.altSection}`}>
           <div className={`container ${styles.faqContainer}`}>
@@ -140,10 +195,10 @@ export default function IndustryPage({ industry }: { industry: IndustryPageData 
   );
 }
 
-function SectionHeading({ title, description }: { title: string; description: string }) {
+function SectionHeading({ title, description, center = false }: { title: string; description: string; center?: boolean }) {
   return (
     <ScrollReveal direction="up">
-      <div className={styles.sectionHeading}>
+      <div className={`${styles.sectionHeading} ${center ? styles.centerHeading : ''}`}>
         <h2>{title}</h2>
         <p>{description}</p>
       </div>

@@ -152,6 +152,15 @@ export const previewRole = (descriptionMd: string) =>
 export const fetchApplications = (f: ApplicationFilters) =>
   api<{ data: Application[]; pagination: Pagination }>(`/admin/careers/applications?${query({ ...f })}`);
 
+export interface ApplicationStats { total: number; byStatus: Record<string, number>; byRole: { roleTitle: string; count: number }[] }
+
+export function useApplicationStats() {
+  return useQuery({
+    queryKey: [...keys.apps, "stats"],
+    queryFn: () => api<{ data: ApplicationStats }>("/admin/careers/applications/stats").then((r) => r.data),
+  });
+}
+
 export function useApplications(filters: ApplicationFilters) {
   return useQuery({
     queryKey: [...keys.apps, filters],

@@ -23,7 +23,14 @@ export interface ApplicationFilters {
   page: number; limit: number; roleId?: number; status?: ApplicationStatus; search?: string;
 }
 
+export interface ApplicationStats {
+  total: number;
+  byStatus: Record<string, number>;
+  byRole: { roleTitle: string; count: number }[];
+}
+
 export interface CareersStore {
+  applicationStats(): Promise<ApplicationStats>;
   listOpenRoles(): Promise<Role[]>;
   getOpenRole(slug: string): Promise<Role | null>;
   listRoles(f: { status?: RoleStatus; search?: string }): Promise<Role[]>;
@@ -166,5 +173,17 @@ export const neonCareersStore: CareersStore = {
   },
   async removeApplication(id) {
     return (await q(`DELETE FROM job_applications WHERE id = $1 RETURNING id`, [id])).length > 0;
+  },
+  async applicationStats() {
+    const status = (await sql.query(`SELECT status, count(*)::int AS n FROM job_applications GROUP BY status`)) as { status: string; n: number }[];
+    const roles = (await sql.query(
+      `SELECT role_title, count(*)::int AS n FROM job_applications GROUP BY role_title ORDER BY n DESC, role_title LIMIT 10`,
+    )) as { role_title: string; n: number }[];
+    const byStatus = Object.fromEntries(status.map((r) => [r.status, Number(r.n)]));
+    return {
+      total: status.reduce((sum, r) => sum + Number(r.n), 0),
+      byStatus,
+      byRole: roles.map((r) => ({ roleTitle: r.role_title, count: Number(r.n) })),
+    };
   },
 };

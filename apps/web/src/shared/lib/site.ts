@@ -22,3 +22,7 @@ export const siteConfig = {
 export function absoluteUrl(path = "/") {
   return new URL(path, siteConfig.url).toString();
 }
+
+/** Business WhatsApp number for wa.me links: digits only, with country code. A bare 10-digit Indian number gets 91. */
+const whatsappDigits = (process.env.NEXT_PUBLIC_WHATSAPP_NUMBER ?? '').replace(/\D/g, '');
+export const whatsappNumber = whatsappDigits.length === 10 ? `91${whatsappDigits}` : whatsappDigits;

@@ -4,7 +4,8 @@
   position: fixed;
   right: 1.25rem;
   bottom: 1.25rem;
-  z-index: 1000;
+  /* Below the navbar and its mobile menu (z-index 49-51), above page content. */
+  z-index: 40;
   display: flex;
   flex-direction: column;
   align-items: flex-end;
@@ -24,13 +25,12 @@
   background: var(--wa-green);
   color: var(--on-dark);
   cursor: pointer;
-  box-shadow: 0 0 0 0.6rem rgba(37, 211, 102, 0.18), var(--shadow-lg);
-  transition: transform var(--transition-fast), box-shadow var(--transition-fast);
+  box-shadow: var(--shadow-lg);
+  transition: background var(--transition-fast);
 }
 
 .toggle:hover {
-  transform: scale(1.05);
-  box-shadow: 0 0 0 0.75rem rgba(37, 211, 102, 0.22), var(--shadow-lg);
+  background: var(--wa-green-dark);
 }
 
 .toggle:focus-visible,
@@ -49,23 +49,6 @@
 .toggleCloseIcon {
   width: 1.6rem;
   height: 1.6rem;
-}
-
-.badge {
-  position: absolute;
-  top: -0.15rem;
-  right: -0.15rem;
-  min-width: 1.35rem;
-  height: 1.35rem;
-  padding: 0 0.3rem;
-  border-radius: var(--radius-full);
-  background: var(--danger);
-  color: var(--on-dark);
-  font-size: 0.75rem;
-  font-weight: 700;
-  line-height: 1.35rem;
-  text-align: center;
-  border: 2px solid var(--background-color);
 }
 
 .panel {
@@ -97,7 +80,7 @@
   align-items: center;
   gap: 0.75rem;
   padding: 0.9rem 1rem;
-  background: linear-gradient(135deg, var(--wa-green-dark) 0%, var(--wa-green) 100%);
+  background: var(--wa-green-dark);
   color: var(--on-dark);
 }
 
@@ -224,6 +207,7 @@
 
 .sendButton {
   display: inline-flex;
+  text-decoration: none;
   align-items: center;
   justify-content: center;
   gap: 0.5rem;
@@ -239,15 +223,10 @@
   transition: background var(--transition-fast), opacity var(--transition-fast);
 }
 
-.sendButton:hover:not(:disabled) {
+.sendButton:hover {
   background: var(--wa-green-dark);
 }
 
-.sendButton:disabled {
-  background: var(--border-color);
-  color: var(--text-muted);
-  cursor: not-allowed;
-}
 
 .sendIcon {
   width: 1.1rem;
@@ -276,4 +255,9 @@
     width: 3.4rem;
     height: 3.4rem;
   }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .panel { animation: none; }
+  .toggle, .sendButton, .option { transition: none; }
 }

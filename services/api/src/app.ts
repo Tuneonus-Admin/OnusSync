@@ -1,5 +1,6 @@
 import express from 'express';
 import cors from 'cors';
+import helmet from 'helmet';
 import { rateLimit } from 'express-rate-limit';
 import { config } from './config';
 import { getHome, submitContact } from './controllers/apiController';
@@ -42,6 +43,13 @@ export function createApp(deps: {
 }) {
   const app = express();
   if (config.trustProxy) app.set('trust proxy', config.trustProxy);
+  app.disable('x-powered-by');
+  // Security headers. The API only returns JSON and PDFs, so the strictest CSP fits.
+  // Cross-origin resource policy stays open because the dashboard and website live on other domains.
+  app.use(helmet({
+    contentSecurityPolicy: { directives: { defaultSrc: ["'none'"], frameAncestors: ["'none'"] } },
+    crossOriginResourcePolicy: { policy: 'cross-origin' },
+  }));
 
   app.use(cors({
     origin(origin, callback) {
@@ -98,7 +106,11 @@ export function createApp(deps: {
     }
     app.use('/api/admin', createAdminRouter(deps.admin.leads));
   }
-  if (deps.blog) app.use('/api/blog', createPublicBlogRouter(deps.blog.store));
+  if (deps.blog) {
+    // Views are counted once per visitor per day anyway; this only stops floods.
+    app.use('/api/blog/posts/:slug/view', rateLimit({ windowMs: 15 * 60 * 1000, limit: 60, standardHeaders: true, legacyHeaders: false }));
+    app.use('/api/blog', createPublicBlogRouter(deps.blog.store));
+  }
   if (deps.careers) {
     app.use('/api/careers', createPublicCareersRouter(deps.careers.store, deps.careers.mailer, deps.careers.applyLimitMax));
   }

@@ -13,6 +13,7 @@ import TechStack from "@/features/home/TechStack";
 import CTA from "@/features/home/CTA";
 import Contact from "@/features/contact/Contact";
 import FAQ from "@/features/home/FAQ";
+import BlogTeaser from "@/features/home/BlogTeaser";
 import Footer from "@/shared/layout/Footer";
 import { JsonLd } from "@/shared/seo/JsonLd";
 import { absoluteUrl, siteConfig } from "@/shared/lib/site";
@@ -87,6 +88,7 @@ export default function Home() {
       <EngagementModels />
       <TechStack />
       <CTA />
+      <BlogTeaser />
       <FAQ />
       <Contact />
       <Footer />

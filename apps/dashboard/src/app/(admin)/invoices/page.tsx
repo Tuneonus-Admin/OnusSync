@@ -4,8 +4,9 @@ import { useState } from "react";
 import Link from "next/link";
 import { Download, Pencil, Plus, Search, Trash2 } from "lucide-react";
 import ConfirmDialog from "@/components/ConfirmDialog";
+import StatStrip from "@/components/StatStrip";
 import {
-  INVOICE_STATUSES, downloadInvoicePdf, formatDay, money, useDeleteInvoice, useInvoices, useSetInvoiceStatus,
+  INVOICE_STATUSES, downloadInvoicePdf, formatDay, money, useDeleteInvoice, useInvoiceStats, useInvoices, useSetInvoiceStatus,
   type Invoice,
 } from "@/lib/invoices";
 import styles from "@/features/blog/blog.module.css";
@@ -15,6 +16,7 @@ export default function InvoicesPage() {
   const [toDelete, setToDelete] = useState<Invoice | null>(null);
   const [notice, setNotice] = useState("");
   const { data, isLoading, error, refetch } = useInvoices(filters);
+  const { data: stats } = useInvoiceStats();
   const setStatus = useSetInvoiceStatus();
   const del = useDeleteInvoice();
   const rows = data?.data ?? [];
@@ -24,6 +26,18 @@ export default function InvoicesPage() {
 
   return (
     <>
+      {stats && (
+        <StatStrip label="Invoice summary" items={[
+          { label: "Invoices", value: stats.count },
+          { label: "Draft", value: stats.byStatus.draft },
+          { label: "Sent (unpaid)", value: stats.byStatus.sent },
+          { label: "Paid", value: stats.byStatus.paid },
+          ...stats.byCurrency.flatMap((c) => [
+            { label: `Billed ${c.currency}`, value: money(Number(c.total), c.currency as Invoice["currency"]) },
+            { label: `Received ${c.currency}`, value: money(Number(c.paid), c.currency as Invoice["currency"]) },
+          ]),
+        ]} />
+      )}
       <section className={`card ${styles.toolbar}`}>
         <div className={styles.search}>
           <Search size={18} aria-hidden />

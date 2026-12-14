@@ -77,6 +77,15 @@ function memoryStore(): CareersStore & { apps: Application[] } {
       apps.splice(i, 1);
       return true;
     },
+    async applicationStats() {
+      const byStatus: Record<string, number> = {};
+      const roles = new Map<string, number>();
+      for (const a of apps) {
+        byStatus[a.status] = (byStatus[a.status] ?? 0) + 1;
+        roles.set(a.roleTitle, (roles.get(a.roleTitle) ?? 0) + 1);
+      }
+      return { total: apps.length, byStatus, byRole: [...roles].map(([roleTitle, count]) => ({ roleTitle, count })) };
+    },
   };
 }
 

@@ -1,8 +1,10 @@
 'use client';
 
 import Image from 'next/image';
-import { useEffect, useId, useRef, useState, type FormEvent } from 'react';
+import { useEffect, useId, useRef, useState } from 'react';
 import styles from './WhatsAppWidget.module.css';
+
+const DEFAULT_MESSAGE = 'Hi TuneOnus, I would like to know more about your services.';
 
 const QUICK_OPTIONS = [
   'I need an AI chatbot',
@@ -49,7 +51,6 @@ function SendIcon({ className }: { className?: string }) {
 
 export function WhatsAppWidget({ phoneNumber }: WhatsAppWidgetProps) {
   const [open, setOpen] = useState(false);
-  const [seen, setSeen] = useState(false);
   const [message, setMessage] = useState('');
   const toggleRef = useRef<HTMLButtonElement>(null);
   const textareaRef = useRef<HTMLTextAreaElement>(null);
@@ -69,10 +70,7 @@ export function WhatsAppWidget({ phoneNumber }: WhatsAppWidgetProps) {
     return () => window.removeEventListener('keydown', onKeyDown);
   }, [open]);
 
-  const toggle = () => {
-    setOpen((value) => !value);
-    setSeen(true);
-  };
+  const toggle = () => setOpen((value) => !value);
 
   const close = () => {
     setOpen(false);
@@ -84,14 +82,8 @@ export function WhatsAppWidget({ phoneNumber }: WhatsAppWidgetProps) {
     textareaRef.current?.focus();
   };
 
-  const trimmed = message.trim();
-
-  const send = (event: FormEvent<HTMLFormElement>) => {
-    event.preventDefault();
-    if (!trimmed) return;
-    const url = `https://wa.me/${phoneNumber}?text=${encodeURIComponent(trimmed)}`;
-    window.open(url, '_blank', 'noopener,noreferrer');
-  };
+  // A plain link opens WhatsApp in every browser (window.open can be blocked in in-app browsers).
+  const chatUrl = `https://wa.me/${phoneNumber}?text=${encodeURIComponent(message.trim() || DEFAULT_MESSAGE)}`;
 
   return (
     <div className={styles.root}>
@@ -121,7 +113,7 @@ export function WhatsAppWidget({ phoneNumber }: WhatsAppWidgetProps) {
             </button>
           </div>
 
-          <form className={styles.body} onSubmit={send}>
+          <div className={styles.body}>
             <p className={styles.greeting}>
               Hi there! <span aria-hidden="true">👋</span> How can we help you today?
             </p>
@@ -154,11 +146,11 @@ export function WhatsAppWidget({ phoneNumber }: WhatsAppWidgetProps) {
               onChange={(event) => setMessage(event.target.value)}
             />
 
-            <button type="submit" className={styles.sendButton} disabled={!trimmed}>
-              Send Message
+            <a href={chatUrl} target="_blank" rel="noopener noreferrer" className={styles.sendButton}>
+              Chat on WhatsApp
               <SendIcon className={styles.sendIcon} />
-            </button>
-          </form>
+            </a>
+          </div>
         </div>
       )}
 
@@ -175,11 +167,6 @@ export function WhatsAppWidget({ phoneNumber }: WhatsAppWidgetProps) {
           <CloseIcon className={styles.toggleCloseIcon} />
         ) : (
           <WhatsAppIcon className={styles.toggleIcon} />
-        )}
-        {!seen && (
-          <span className={styles.badge} aria-hidden="true">
-            1
-          </span>
         )}
       </button>
     </div>

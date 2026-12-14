@@ -1,13 +1,13 @@
 :root {
   /* Brand Colors */
   --primary-color: #0B1220;
-  --secondary-color: #2563EB;
-  --accent-color: #22D3EE;
+  --secondary-color: #6366F1;
+  --accent-color: #38BDF8;
   --brand-violet: #8B5CF6; /* violet from the logo mark */
   --brand-violet-light: #A78BFA;
-  --surface-dark: #0A081C; /* navbar glass, dark in both themes */
+  --surface-dark: #060A17; /* navbar glass, dark in both themes */
   --on-dark: #FFFFFF; /* text on always-dark surfaces */
-  --secondary-hover: #1D4ED8;
+  --secondary-hover: #4F46E5;
   /* Icon tones for service and agent cards */
   --tone-cyan: #06B6D4;
   --tone-emerald: #10B981;
@@ -16,12 +16,12 @@
   --tone-pink: #EC4899;
   
   /* Theme Colors (Default: Dark) */
-  --background-color: #020617; /* Very dark slate, almost black */
+  --background-color: #0B0D14;
   --text-color: #f8fafc;
   --text-muted: #94a3b8;
-  --card-bg: #0f172a;
-  --border-color: #1e293b;
-  --hover-bg: #1e293b;
+  --card-bg: #131622;
+  --border-color: #262A3A;
+  --hover-bg: #1A1E2E;
 
   /* Gradients */
   --gradient-soft: linear-gradient(135deg, color-mix(in srgb, var(--secondary-color) 10%, transparent) 0%, color-mix(in srgb, var(--accent-color) 10%, transparent) 100%);
@@ -51,7 +51,7 @@
   --shadow-glow: 0 0 15px color-mix(in srgb, var(--accent-color) 50%, transparent);
   
   /* Glassmorphism */
-  --glass-bg: rgba(15, 23, 42, 0.7);
+  --glass-bg: rgba(19, 22, 34, 0.7);
   --glass-border: rgba(255, 255, 255, 0.1);
 
   /* Transitions */
@@ -69,17 +69,19 @@
 }
 
 :root[data-theme='light'] {
-  --background-color: #ffffff;
+  --background-color: #F7F4EE;
+  --secondary-color: #4338CA;
+  --secondary-hover: #3730A3;
   --text-color: #0B1220;
   --text-muted: #4b5563;
-  --card-bg: #ffffff;
-  --border-color: #e5e7eb;
-  --hover-bg: #f3f4f6;
+  --card-bg: #FFFDF8;
+  --border-color: #DED8C8;
+  --hover-bg: #EFE9DC;
   --gradient-soft: linear-gradient(135deg, color-mix(in srgb, var(--secondary-color) 5%, transparent) 0%, color-mix(in srgb, var(--accent-color) 5%, transparent) 100%);
   --shadow-sm: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
   --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
   --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
-  --glass-bg: rgba(255, 255, 255, 0.7);
+  --glass-bg: rgba(255, 253, 248, 0.7);
   --glass-border: rgba(0, 0, 0, 0.1);
 }
 

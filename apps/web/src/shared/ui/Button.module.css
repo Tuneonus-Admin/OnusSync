@@ -10,6 +10,14 @@
   white-space: nowrap;
 }
 
+/* Very small phones: let long labels wrap instead of overflowing. */
+@media (max-width: 380px) {
+  .button {
+    white-space: normal;
+    text-align: center;
+  }
+}
+
 .button:focus-visible {
   outline: 2px solid var(--accent-color);
   outline-offset: 2px;

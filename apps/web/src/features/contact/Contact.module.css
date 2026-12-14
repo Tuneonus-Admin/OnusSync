@@ -20,7 +20,7 @@
 }
 .layout {
   display: grid;
-  grid-template-columns: 1fr;
+  grid-template-columns: minmax(0, 1fr);
   gap: 1rem;
   max-width: 1050px;
   margin: 0 auto;

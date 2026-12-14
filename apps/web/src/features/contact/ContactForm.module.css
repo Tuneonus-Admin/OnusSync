@@ -2,7 +2,7 @@
 .group { display: flex; flex-direction: column; gap: var(--spacing-xs); }
 .group label { font-weight: 500; color: var(--text-color); font-size: var(--font-size-sm); }
 .required { color: var(--text-muted); font-weight: 400; }
-.twoCol { display: grid; grid-template-columns: 1fr; gap: var(--spacing-sm); }
+.twoCol { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--spacing-sm); }
 @media (min-width: 768px) { .twoCol { grid-template-columns: 1fr 1fr; gap: var(--spacing-md); } }
 .submit { width: 100%; border-radius: var(--radius-full); }
 .input {

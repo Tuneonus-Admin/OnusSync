@@ -26,10 +26,25 @@
 @media (min-width: 768px) {
   .grid {
     display: grid;
-    grid-template-columns: 2fr 1fr 1fr 1fr;
+    /* Tablet: brand on its own row, links in three columns. Desktop: one row. */
+    grid-template-columns: repeat(3, minmax(0, 1fr));
     align-items: flex-start;
     text-align: left;
     gap: 1.5rem;
+  }
+
+  .grid > :first-child {
+    grid-column: 1 / -1;
+  }
+}
+
+@media (min-width: 1024px) {
+  .grid {
+    grid-template-columns: 2fr 1fr 1fr 1fr;
+  }
+
+  .grid > :first-child {
+    grid-column: auto;
   }
 }
 

@@ -6,7 +6,7 @@ import SocialLinks from '@/shared/ui/SocialLinks';
 import { buttonClassName } from '@/shared/ui/Button';
 import { JsonLd } from '@/shared/seo/JsonLd';
 import { createPageMetadata } from '@/shared/seo/metadata';
-import { siteConfig } from '@/shared/lib/site';
+import { siteConfig, whatsappNumber } from '@/shared/lib/site';
 import { engineeringPrinciples } from '@/features/home/WhyTuneOnus';
 import ContactForm from '@/features/contact/ContactForm';
 import { contactSteps } from '@/features/contact/contactPageContent';
@@ -21,7 +21,6 @@ export const metadata: Metadata = {
   title: { absolute: 'Contact TuneOnus | Discuss Your Software Project' },
 };
 
-const whatsappNumber = (process.env.NEXT_PUBLIC_WHATSAPP_NUMBER ?? '').replace(/\D/g, '');
 
 export default function ContactPage() {
   return (

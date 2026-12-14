@@ -119,6 +119,7 @@ body {
   -moz-osx-font-smoothing: grayscale;
   transition: background-color var(--transition-base), color var(--transition-base);
   overflow-x: clip; /* clip, not hidden, so position: sticky keeps working */
+  overflow-wrap: break-word; /* long words and links wrap on small phones */
 }
 
 a {

@@ -25,7 +25,7 @@
 .altSection { background: color-mix(in srgb, var(--hover-bg) 65%, transparent); border-block: 1px solid var(--border-color); }
 .sectionHeading { max-width: 720px; margin-bottom: 2.5rem; }
 .sectionHeading p { font-size: 1.05rem; }
-.featureGrid,.industryGrid { display: grid; grid-template-columns: 1fr; gap: 1rem; }
+.featureGrid,.industryGrid { display: grid; grid-template-columns: minmax(0, 1fr); gap: 1rem; }
 .featureGrid li { display: flex; gap: .9rem; min-height: 76px; padding: 1.2rem; align-items: center; background: var(--card-bg); border: 1px solid var(--border-color); border-radius: var(--radius-md); font-weight: 600; }
 .featureGrid li span { color: var(--accent-color); font-size: .8rem; font-weight: 800; }
 .tags { display: flex; flex-wrap: wrap; gap: .75rem; }
@@ -48,7 +48,7 @@
 /* Industry pages: integrations, security and future sections */
 .centerHeading { margin-inline: auto; text-align: center; }
 .iconBox { display: inline-flex; flex-shrink: 0; width: 3rem; height: 3rem; align-items: center; justify-content: center; border: 1px solid color-mix(in srgb, var(--accent-color) 30%, transparent); border-radius: var(--radius-md); background: color-mix(in srgb, var(--accent-color) 10%, transparent); color: var(--accent-color); font-size: 1.1rem; }
-.integrationGrid { display: grid; grid-template-columns: 1fr; gap: clamp(1.5rem,4vw,3rem); max-width: 960px; margin-inline: auto; }
+.integrationGrid { display: grid; grid-template-columns: minmax(0, 1fr); gap: clamp(1.5rem,4vw,3rem); max-width: 960px; margin-inline: auto; }
 .integrationItem { display: flex; gap: 1rem; align-items: flex-start; }
 .integrationItem h3 { margin-bottom: .6rem; color: var(--accent-color); font-size: .75rem; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; }
 .integrationItem p { color: var(--text-muted); line-height: 1.7; }
@@ -57,7 +57,7 @@
 .darkSection { background: var(--surface-dark); color: var(--on-dark); }
 .darkSection .sectionHeading h2 { color: var(--on-dark); }
 .darkSection .sectionHeading p { color: color-mix(in srgb, var(--on-dark) 65%, transparent); }
-.securityGrid { display: grid; grid-template-columns: 1fr; gap: 1.5rem; }
+.securityGrid { display: grid; grid-template-columns: minmax(0, 1fr); gap: 1.5rem; }
 .securityCard { display: flex; height: 100%; flex-direction: column; padding: clamp(1.75rem,4vw,2.5rem); border: 1px solid color-mix(in srgb, var(--on-dark) 8%, transparent); border-radius: var(--radius-lg); background: color-mix(in srgb, var(--on-dark) 3%, transparent); transition: background var(--transition-base), border-color var(--transition-base); }
 .securityCard:hover { border-color: color-mix(in srgb, var(--accent-color) 35%, transparent); background: color-mix(in srgb, var(--on-dark) 5%, transparent); }
 .securityCard .iconBox { margin-bottom: 1.75rem; }

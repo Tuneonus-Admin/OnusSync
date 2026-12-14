@@ -6,10 +6,8 @@ import { ScrollProgress } from "@/shared/ui/ScrollProgress";
 import { WhatsAppWidget } from "@/shared/ui/WhatsAppWidget";
 import { Analytics } from "@vercel/analytics/react";
 import { ContactModalProvider } from "@/features/contact/ContactModal";
-import { siteConfig } from "@/shared/lib/site";
+import { siteConfig, whatsappNumber } from "@/shared/lib/site";
 
-// Business WhatsApp number with country code, digits only (set in Vercel env).
-const whatsappNumber = (process.env.NEXT_PUBLIC_WHATSAPP_NUMBER ?? "").replace(/\D/g, "");
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
